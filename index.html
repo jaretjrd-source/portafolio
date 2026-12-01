@@ -206,7 +206,7 @@
     <section id="proyectos">
       <div class="seccion-cabeza">
         <h2><span lang="en">Projects</span><span lang="de">Projekte</span></h2>
-        <p class="seccion-sub"><span lang="en">Automation, robotics, simulation and software</span><span lang="de">Automatisierung, Robotik, Simulation und Software</span></p>
+        <p class="seccion-sub"><span lang="en">Automation, robotics, simulation and control</span><span lang="de">Automatisierung, Robotik, Simulation und Regelung</span></p>
       </div>
 
       <article>
@@ -334,63 +334,42 @@
       </article>
 
       <article>
-        <img loading="lazy" src="assets/img/playground-pid.png" alt="Screenshot of the PID control playground: the step response with overshoot and the peak line, the target panel and the metrics (overshoot 22.4 %, rise time 0.42 s, settling time 2.79 s)." width="1968" height="912">
+        <img loading="lazy" class="project-photo" src="assets/img/carrito-control.jpg" alt="The two-motor vehicle: an Arduino Uno, an H-bridge motor driver and the wiring mounted on a four-wheel chassis." width="1040" height="740">
         <div class="project-body">
-          <h3><span lang="en">PID control playground — interactive web app</span><span lang="de">PID-Regelungs-Playground — interaktive Web-App</span></h3>
+          <h3><span lang="en">Digital speed control of a two-motor autonomous vehicle</span><span lang="de">Digitale Drehzahlregelung eines autonomen Fahrzeugs mit zwei Motoren</span></h3>
+          <ul class="project-tags">
+            <li><span lang="en">Control &amp; simulation</span><span lang="de">Regelung &amp; Simulation</span></li>
+            <li><span lang="en">Embedded systems</span><span lang="de">Eingebettete Systeme</span></li>
+            <li><span lang="en">System identification</span><span lang="de">Systemidentifikation</span></li>
+          </ul>
           <p lang="en">
-            A web app for learning PID control by playing with it. A simulated
-            plant (like a motor's speed) is controlled by a PID you tune in real
-            time: sliders for Kp, Ki and Kd, presets, and a live chart with
-            performance metrics. It is my second programming project, built to
-            learn modern JavaScript.
+            A team project for the Control Systems Design course, within the
+            challenge "Redesign of the Mobility Strategies of a Mars Explorer
+            Vehicle". The goal: keep the speed (RPM) of the vehicle's two DC motors
+            stable so it follows a uniform path to a target point, even under
+            disturbances.
           </p>
           <p lang="de">
-            Eine Web-App, um PID-Regelung spielerisch zu verstehen. Eine simulierte
-            Regelstrecke (z. B. die Drehzahl eines Motors) wird von einem
-            PID-Regler geregelt, den man in Echtzeit einstellt: Schieberegler für
-            Kp, Ki und Kd, Voreinstellungen und ein Live-Diagramm mit
-            Gütekennzahlen. Es ist mein zweites Programmierprojekt, mit dem ich
-            modernes JavaScript gelernt habe.
+            Ein Teamprojekt im Kurs Control Systems Design (Regelungsentwurf) im
+            Rahmen der Challenge „Neugestaltung der Mobilitätsstrategien eines
+            Mars-Erkundungsfahrzeugs“. Ziel: die Drehzahl der beiden
+            Gleichstrommotoren stabil zu halten, damit das Fahrzeug auch bei
+            Störungen gleichmäßig zu einem Zielpunkt fährt.
           </p>
           <ul>
-            <li lang="en"><strong>Built with:</strong> JavaScript (ES modules) and Vite, no frameworks</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> JavaScript (ES-Module) und Vite, ohne Frameworks</li>
-            <li lang="en">
-              <strong>Includes:</strong> a first-order plant simulation
-              integrated with Euler, a PID controller with anti-windup, a crisp
-              <code>&lt;canvas&gt;</code> chart with HiDPI support and dark mode,
-              metrics computed on the fly (overshoot, rise time, ±2 % settling
-              time, steady-state error), tuning presets, step response, and
-              <code>prefers-reduced-motion</code> support.
-            </li>
-            <li lang="de">
-              <strong>Funktionen:</strong> Simulation einer Strecke erster Ordnung
-              mit Euler-Integration, PID-Regler mit Anti-Windup, scharfes
-              <code>&lt;canvas&gt;</code>-Diagramm mit HiDPI-Unterstützung und
-              Dark Mode, live berechnete Kennzahlen (Überschwingen, Anstiegszeit,
-              ±2-%-Ausregelzeit, bleibende Regelabweichung), Voreinstellungen,
-              Sprungantwort und Unterstützung für
-              <code>prefers-reduced-motion</code>.
-            </li>
-            <li lang="en">
-              <strong>What I learned:</strong> modern JavaScript with ES modules,
-              the animation loop with <code>requestAnimationFrame</code> and a
-              fixed time step, drawing on <code>&lt;canvas&gt;</code>, and
-              splitting simulation, control, and presentation into modules with
-              pure functions.
-            </li>
-            <li lang="de">
-              <strong>Was ich gelernt habe:</strong> modernes JavaScript mit
-              ES-Modulen, die Animationsschleife mit
-              <code>requestAnimationFrame</code> und festem Zeitschritt, Zeichnen
-              auf <code>&lt;canvas&gt;</code> sowie die Aufteilung von Simulation,
-              Regelung und Darstellung in Module mit reinen Funktionen.
-            </li>
+            <li lang="en"><strong>System identification:</strong> step tests with encoders gave a first-order-plus-dead-time model for each motor (τ = 0.36 s, delay 0.05 s, gain ≈ 61–63 RPM/V). As a second approach, an 8-bit PRBS test with least squares, choosing the model order with AIC and FPE.</li>
+            <li lang="de"><strong>Systemidentifikation:</strong> Sprungversuche mit Encodern ergaben für jeden Motor ein Modell erster Ordnung mit Totzeit (τ = 0,36 s, Totzeit 0,05 s, Verstärkung ≈ 61–63 U/min/V). Als zweiter Ansatz ein 8-Bit-PRBS-Test mit der Methode der kleinsten Quadrate; die Modellordnung wurde mit AIC und FPE gewählt.</li>
+            <li lang="en"><strong>Digital control:</strong> models discretized with a zero-order hold (T = 50 ms) and an independent Dahlin controller for each motor, since their dynamics differed slightly.</li>
+            <li lang="de"><strong>Digitale Regelung:</strong> Diskretisierung mit Halteglied nullter Ordnung (T = 50 ms) und ein eigener Dahlin-Regler für jeden Motor, da sich ihre Dynamik leicht unterschied.</li>
+            <li lang="en"><strong>Implementation:</strong> Arduino with an H-bridge and encoder feedback, plus a real-time monitoring interface in Visual Studio that receives the RPM via Bluetooth (HC-06).</li>
+            <li lang="de"><strong>Umsetzung:</strong> Arduino mit H-Brücke und Encoder-Rückführung sowie eine Echtzeit-Überwachungsoberfläche in Visual Studio, die die Drehzahl per Bluetooth (HC-06) empfängt.</li>
+            <li lang="en"><strong>Result:</strong> the step-test model performed better on the real vehicle, because the PRBS data had been recorded with the wheels off the ground.</li>
+            <li lang="de"><strong>Ergebnis:</strong> Das Modell aus dem Sprungversuch funktionierte am realen Fahrzeug besser, da die PRBS-Daten mit angehobenen Rädern aufgenommen worden waren.</li>
+            <li lang="en"><strong>Built with:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, encoders, H-bridge</li>
+            <li lang="de"><strong>Umgesetzt mit:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, Encoder, H-Brücke</li>
+            <li lang="en"><strong>Context:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · team of 3 · October 2025</li>
+            <li lang="de"><strong>Kontext:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · Team aus 3 Studierenden · Oktober 2025</li>
           </ul>
-          <p>
-            <a class="play-link" href="https://jaretjrd-source.github.io/playground-pid/" target="_blank" rel="noopener"><span lang="en">Open the playground</span><span lang="de">Playground öffnen</span></a>
-            · <a href="https://github.com/jaretjrd-source/playground-pid"><span lang="en">Code on GitHub</span><span lang="de">Code auf GitHub</span></a>
-          </p>
         </div>
       </article>
     </section>

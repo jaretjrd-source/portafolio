@@ -787,6 +787,25 @@ dd {
   color: var(--text-soft);
 }
 
+/* Etiquetas de un proyecto (pastillas, como las del inicio) */
+#proyectos .project-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.8rem;
+  padding: 0;
+}
+
+#proyectos .project-tags li {
+  margin: 0;
+  padding: 0.15rem 0.7rem;
+  border: 1px solid var(--oro);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
 @media (max-width: 640px) {
   #proyectos article {
     gap: 1.1rem;
