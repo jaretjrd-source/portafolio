@@ -175,7 +175,7 @@
       <h3><span lang="en">Skills</span><span lang="de">Kenntnisse</span></h3>
       <dl>
         <dt><span lang="en">Programming</span><span lang="de">Programmierung</span></dt>
-        <dd>Python, C/C++, MATLAB, Git/GitHub</dd>
+        <dd>Python (OpenCV), C/C++, MATLAB, Git/GitHub</dd>
 
         <dt><span lang="en">Web Development (self-directed project)</span><span lang="de">Webentwicklung (eigenes Projekt)</span></dt>
         <dd>TypeScript, Angular, NestJS, PostgreSQL</dd>
@@ -221,8 +221,8 @@
             double-degree program. I am commissioning a new low-cost automation
             cell: an igus drylin DLE-DR delta robot (660 mm diameter workspace,
             3 linear axes with stepper motors and encoders) mounted on an mk
-            conveyor belt, with igus Robot Control and an SEW frequency inverter for
-            the belt.
+            conveyor belt, with igus Robot Control, an SEW frequency inverter for
+            the belt and an IDS industrial camera looking down at the belt.
           </p>
           <p lang="de">
             Ein Laborprojekt an der Hochschule Zittau/Görlitz im Rahmen meiner
@@ -230,27 +230,43 @@
             Low-Cost-Automatisierungszelle in Betrieb: einen igus drylin DLE-DR
             Deltaroboter (Arbeitsraum mit 660 mm Durchmesser, 3 Linearachsen mit
             Schrittmotoren und Encodern) auf einem mk-Förderband, mit igus Robot
-            Control und einem SEW-Frequenzumrichter für das Band.
+            Control, einem SEW-Frequenzumrichter für das Band und einer
+            IDS-Industriekamera, die von oben auf das Band blickt.
           </p>
           <ul>
-            <li lang="en"><strong>Built with:</strong> igus Robot Control (iRC), CAN bus, Ethernet, digital I/O, pneumatic soft gripper, SEW MOVITRAC LTE-B+ inverter</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (iRC), CAN-Bus, Ethernet, digitale E/A, pneumatischer Soft-Greifer, SEW MOVITRAC LTE-B+ Frequenzumrichter</li>
+            <li lang="en"><strong>Built with:</strong> igus Robot Control (iRC) with the CRI interface, Python, OpenCV, IDS uEye XS camera, CAN bus, Ethernet, digital I/O, pneumatic soft gripper, SEW MOVITRAC LTE-B+ inverter</li>
+            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (iRC) mit CRI-Schnittstelle, Python, OpenCV, IDS-uEye-XS-Kamera, CAN-Bus, Ethernet, digitale E/A, pneumatischer Soft-Greifer, SEW MOVITRAC LTE-B+ Frequenzumrichter</li>
             <li lang="en"><strong>Context:</strong> Hochschule Zittau/Görlitz lab · October 2026 – present</li>
             <li lang="de"><strong>Kontext:</strong> Labor der Hochschule Zittau/Görlitz · Oktober 2026 – heute</li>
             <li lang="en">
-              <strong>Status:</strong> robot commissioned (homing, jogging,
-              Cartesian motion and programs) and matched to its 3D simulation; the
-              soft gripper is controlled via digital outputs and a grasping program
-              works. A bottle pick-and-place and the conveyor integration are in
-              progress.
+              <strong>Status:</strong> the automatic cycle works on the real robot:
+              the camera detects an object on the moving conveyor, the belt stops
+              when the object reaches the pick zone, and the robot picks it up and
+              drops it off. Next: handling several objects at once and moving the
+              vision system to a Raspberry Pi 4.
             </li>
             <li lang="de">
-              <strong>Stand:</strong> Roboter in Betrieb genommen (Referenzierung,
-              Handverfahren, kartesische Bewegung und Programme) und mit der
-              3D-Simulation abgeglichen; der Soft-Greifer wird über digitale
-              Ausgänge angesteuert und ein Greifprogramm funktioniert. Ein
-              Pick-and-Place einer Flasche und die Anbindung des Förderbands sind in
-              Arbeit.
+              <strong>Stand:</strong> Der automatische Zyklus funktioniert am realen
+              Roboter: Die Kamera erkennt ein Objekt auf dem laufenden Förderband,
+              das Band stoppt, wenn das Objekt die Greifzone erreicht, und der
+              Roboter greift es und legt es ab. Als Nächstes: mehrere Objekte
+              gleichzeitig verarbeiten und die Bildverarbeitung auf einen
+              Raspberry Pi 4 übertragen.
+            </li>
+            <li lang="en">
+              <strong>How it works:</strong> vision in Python with OpenCV (object
+              detection, calibration to millimeters, camera-to-robot coordinates
+              and a grasp point chosen by the object's shape). The robot, gripper
+              and conveyor are driven from Python through igus's CRI interface,
+              and every path is checked against a measured workspace map.
+            </li>
+            <li lang="de">
+              <strong>Funktionsweise:</strong> Bildverarbeitung in Python mit
+              OpenCV (Objekterkennung, Kalibrierung in Millimetern, Umrechnung von
+              Kamera- in Roboterkoordinaten und ein Greifpunkt je nach Form des
+              Objekts). Roboter, Greifer und Förderband werden aus Python über die
+              CRI-Schnittstelle von igus gesteuert, und jede Bahn wird gegen eine
+              vermessene Arbeitsraumkarte geprüft.
             </li>
             <li lang="en">
               <strong>Goal:</strong> integrate the delta robot, the conveyor and a
