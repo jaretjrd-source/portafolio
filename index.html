@@ -220,91 +220,26 @@
             <span class="estado-proyecto"><span lang="en">In progress</span><span lang="de">Laufend</span></span>
           </h3>
           <p lang="en">
-            A lab project at Hochschule Zittau/Görlitz, part of my coursework in the
-            double-degree program. I am commissioning a new low-cost automation
-            cell: an igus drylin DLE-DR delta robot (660 mm diameter workspace,
-            3 linear axes with stepper motors and encoders) mounted on an mk
-            conveyor belt, with igus Robot Control, an SEW frequency inverter for
-            the belt and an IDS industrial camera looking down at the belt.
+            A lab project at Hochschule Zittau/Görlitz, part of my double-degree
+            coursework. I am commissioning a low-cost automation cell: an igus
+            drylin delta robot on a conveyor belt, with an IDS industrial camera
+            looking down at the belt.
           </p>
           <p lang="de">
-            Ein Laborprojekt an der Hochschule Zittau/Görlitz im Rahmen meiner
-            Lehrveranstaltungen im Doppelabschlussprogramm. Ich nehme eine neue
-            Low-Cost-Automatisierungszelle in Betrieb: einen igus drylin DLE-DR
-            Deltaroboter (Arbeitsraum mit 660 mm Durchmesser, 3 Linearachsen mit
-            Schrittmotoren und Encodern) auf einem mk-Förderband, mit igus Robot
-            Control, einem SEW-Frequenzumrichter für das Band und einer
-            IDS-Industriekamera, die von oben auf das Band blickt.
+            Ein Laborprojekt an der Hochschule Zittau/Görlitz im Rahmen meines
+            Doppelabschlussprogramms. Ich nehme eine Low-Cost-Automatisierungszelle
+            in Betrieb: einen igus-drylin-Deltaroboter an einem Förderband, mit
+            einer IDS-Industriekamera, die von oben auf das Band blickt.
           </p>
           <ul>
-            <li lang="en"><strong>Built with:</strong> igus Robot Control (iRC) with the CRI interface, Python, OpenCV, IDS uEye XS camera, CAN bus, Ethernet, digital I/O, pneumatic soft gripper, SEW MOVITRAC LTE-B+ inverter, Raspberry Pi 4</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (iRC) mit CRI-Schnittstelle, Python, OpenCV, IDS-uEye-XS-Kamera, CAN-Bus, Ethernet, digitale E/A, pneumatischer Soft-Greifer, SEW MOVITRAC LTE-B+ Frequenzumrichter, Raspberry Pi 4</li>
+            <li lang="en"><strong>Built with:</strong> igus Robot Control (CRI), Python, OpenCV, IDS uEye camera, Raspberry Pi 4, pneumatic soft gripper, SEW inverter</li>
+            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (CRI), Python, OpenCV, IDS-uEye-Kamera, Raspberry Pi 4, pneumatischer Soft-Greifer, SEW-Frequenzumrichter</li>
             <li lang="en"><strong>Context:</strong> Hochschule Zittau/Görlitz lab · October 2026 – present</li>
             <li lang="de"><strong>Kontext:</strong> Labor der Hochschule Zittau/Görlitz · Oktober 2026 – heute</li>
-            <li lang="en">
-              <strong>Status:</strong> the automatic cycle works on the real robot:
-              the camera detects an object on the moving conveyor, the belt stops
-              when the object reaches the pick zone, and the robot picks it up and
-              drops it off. The complete system now runs on a Raspberry Pi 4.
-              Next: handling several objects at once.
-            </li>
-            <li lang="de">
-              <strong>Stand:</strong> Der automatische Zyklus funktioniert am realen
-              Roboter: Die Kamera erkennt ein Objekt auf dem laufenden Förderband,
-              das Band stoppt, wenn das Objekt die Greifzone erreicht, und der
-              Roboter greift es und legt es ab. Das komplette System läuft jetzt
-              auf einem Raspberry Pi 4. Als Nächstes: mehrere Objekte gleichzeitig
-              verarbeiten.
-            </li>
-            <li lang="en">
-              <strong>How it works:</strong> vision in Python with OpenCV (object
-              detection, calibration to millimeters, camera-to-robot coordinates
-              and a grasp point chosen by the object's shape). The robot, gripper
-              and conveyor are driven from Python through igus's CRI interface,
-              and every path is checked against a measured workspace map.
-            </li>
-            <li lang="de">
-              <strong>Funktionsweise:</strong> Bildverarbeitung in Python mit
-              OpenCV (Objekterkennung, Kalibrierung in Millimetern, Umrechnung von
-              Kamera- in Roboterkoordinaten und ein Greifpunkt je nach Form des
-              Objekts). Roboter, Greifer und Förderband werden aus Python über die
-              CRI-Schnittstelle von igus gesteuert, und jede Bahn wird gegen eine
-              vermessene Arbeitsraumkarte geprüft.
-            </li>
-            <li lang="en">
-              <strong>Raspberry Pi:</strong> set up Raspberry Pi OS (64-bit) —
-              Linux terminal, SSH, apt/pip and Python virtual environments;
-              installed the IDS uEye driver for ARM64 and integrated the camera with
-              Python (pyueye); configured a static-IP Ethernet link to the robot
-              controller (igus CRI); and migrated the vision application from
-              Windows (object detection, grasp point, camera-robot calibration,
-              object tracking and conveyor synchronization). The complete cell —
-              camera, robot, conveyor and gripper — was tested and validated
-              running from the Pi.
-            </li>
-            <li lang="de">
-              <strong>Raspberry Pi:</strong> Raspberry Pi OS (64 Bit) eingerichtet
-              — Linux-Terminal, SSH, apt/pip und virtuelle Python-Umgebungen; den
-              IDS-uEye-Treiber für ARM64 installiert und die Kamera mit Python
-              (pyueye) eingebunden; eine Ethernet-Verbindung mit fester IP zur
-              Robotersteuerung (igus CRI) konfiguriert und die
-              Bildverarbeitungsanwendung von Windows migriert (Objekterkennung,
-              Greifpunkt, Kamera-Roboter-Kalibrierung, Objektverfolgung und
-              Synchronisation mit dem Förderband). Die komplette Zelle — Kamera,
-              Roboter, Förderband und Greifer — wurde vom Pi aus getestet und
-              validiert.
-            </li>
-            <li lang="en">
-              <strong>Goal:</strong> integrate the delta robot, the conveyor and a
-              camera into a working system that detects moving objects and sorts them
-              into the right bin, as a demonstrator for the RoSa-ReCycle project.
-            </li>
-            <li lang="de">
-              <strong>Ziel:</strong> Deltaroboter, Förderband und eine Kamera zu
-              einem funktionsfähigen System zu integrieren, das bewegte Objekte
-              erkennt und in den richtigen Behälter sortiert — als Demonstrator für
-              das Projekt RoSa-ReCycle.
-            </li>
+            <li lang="en"><strong>Status:</strong> the automatic cycle works on the real robot and runs entirely on a Raspberry Pi 4: the camera detects an object on the moving belt and computes its grasp point, and the robot picks it up and drops it off. Next: handling several objects at once.</li>
+            <li lang="de"><strong>Stand:</strong> Der automatische Zyklus funktioniert am realen Roboter und läuft komplett auf einem Raspberry Pi 4: Die Kamera erkennt ein Objekt auf dem laufenden Band und berechnet den Greifpunkt, der Roboter greift es und legt es ab. Als Nächstes: mehrere Objekte gleichzeitig verarbeiten.</li>
+            <li lang="en"><strong>Goal:</strong> a system that detects moving objects on the belt and sorts them into the right bin, as a demonstrator for the RoSa-ReCycle project.</li>
+            <li lang="de"><strong>Ziel:</strong> ein System, das bewegte Objekte auf dem Band erkennt und in den richtigen Behälter sortiert — als Demonstrator für das Projekt RoSa-ReCycle.</li>
           </ul>
           <p lang="en"><em>
             I had previously built a pick-and-place application with a Cognex camera
@@ -379,11 +314,6 @@
         <img loading="lazy" class="project-photo" src="assets/img/carrito-control.jpg" alt="The two-motor vehicle: an Arduino Uno, an H-bridge motor driver and the wiring mounted on a four-wheel chassis." width="1040" height="740">
         <div class="project-body">
           <h3><span lang="en">Digital speed control of a two-motor autonomous vehicle</span><span lang="de">Digitale Drehzahlregelung eines autonomen Fahrzeugs mit zwei Motoren</span></h3>
-          <ul class="project-tags">
-            <li><span lang="en">Control &amp; simulation</span><span lang="de">Regelung &amp; Simulation</span></li>
-            <li><span lang="en">Embedded systems</span><span lang="de">Eingebettete Systeme</span></li>
-            <li><span lang="en">System identification</span><span lang="de">Systemidentifikation</span></li>
-          </ul>
           <p lang="en">
             A team project for the Control Systems Design course, within the
             challenge "Redesign of the Mobility Strategies of a Mars Explorer
@@ -399,18 +329,14 @@
             Störungen gleichmäßig zu einem Zielpunkt fährt.
           </p>
           <ul>
-            <li lang="en"><strong>System identification:</strong> step tests with encoders gave a first-order-plus-dead-time model for each motor (τ = 0.36 s, delay 0.05 s, gain ≈ 61–63 RPM/V). As a second approach, an 8-bit PRBS test with least squares, choosing the model order with AIC and FPE.</li>
-            <li lang="de"><strong>Systemidentifikation:</strong> Sprungversuche mit Encodern ergaben für jeden Motor ein Modell erster Ordnung mit Totzeit (τ = 0,36 s, Totzeit 0,05 s, Verstärkung ≈ 61–63 U/min/V). Als zweiter Ansatz ein 8-Bit-PRBS-Test mit der Methode der kleinsten Quadrate; die Modellordnung wurde mit AIC und FPE gewählt.</li>
-            <li lang="en"><strong>Digital control:</strong> models discretized with a zero-order hold (T = 50 ms) and an independent Dahlin controller for each motor, since their dynamics differed slightly.</li>
-            <li lang="de"><strong>Digitale Regelung:</strong> Diskretisierung mit Halteglied nullter Ordnung (T = 50 ms) und ein eigener Dahlin-Regler für jeden Motor, da sich ihre Dynamik leicht unterschied.</li>
-            <li lang="en"><strong>Implementation:</strong> Arduino with an H-bridge and encoder feedback, plus a real-time monitoring interface in Visual Studio that receives the RPM via Bluetooth (HC-06).</li>
-            <li lang="de"><strong>Umsetzung:</strong> Arduino mit H-Brücke und Encoder-Rückführung sowie eine Echtzeit-Überwachungsoberfläche in Visual Studio, die die Drehzahl per Bluetooth (HC-06) empfängt.</li>
-            <li lang="en"><strong>Result:</strong> the step-test model performed better on the real vehicle, because the PRBS data had been recorded with the wheels off the ground.</li>
-            <li lang="de"><strong>Ergebnis:</strong> Das Modell aus dem Sprungversuch funktionierte am realen Fahrzeug besser, da die PRBS-Daten mit angehobenen Rädern aufgenommen worden waren.</li>
             <li lang="en"><strong>Built with:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, encoders, H-bridge</li>
             <li lang="de"><strong>Umgesetzt mit:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, Encoder, H-Brücke</li>
             <li lang="en"><strong>Context:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · team of 3 · October 2025</li>
             <li lang="de"><strong>Kontext:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · Team aus 3 Studierenden · Oktober 2025</li>
+            <li lang="en"><strong>What we did:</strong> modeled each motor from a step test (first order plus dead time) and compared it with a PRBS + least-squares model; then designed an independent digital Dahlin controller for each motor (T = 50 ms), implemented on an Arduino with real-time RPM monitoring over Bluetooth.</li>
+            <li lang="de"><strong>Vorgehen:</strong> jeden Motor per Sprungversuch modelliert (erste Ordnung mit Totzeit) und mit einem PRBS-Modell nach der Methode der kleinsten Quadrate verglichen; dann für jeden Motor einen eigenen digitalen Dahlin-Regler entworfen (T = 50 ms), auf einem Arduino umgesetzt, mit Echtzeit-Drehzahlüberwachung per Bluetooth.</li>
+            <li lang="en"><strong>Result:</strong> the step-test model performed better on the real vehicle, because the PRBS data had been recorded with the wheels off the ground.</li>
+            <li lang="de"><strong>Ergebnis:</strong> Das Modell aus dem Sprungversuch funktionierte am realen Fahrzeug besser, da die PRBS-Daten mit angehobenen Rädern aufgenommen worden waren.</li>
           </ul>
         </div>
       </article>
