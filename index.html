@@ -192,6 +192,9 @@
         <dd lang="en">Basic experience with STM32 (data acquisition and signal conditioning) in academic projects</dd>
         <dd lang="de">Grundkenntnisse mit STM32 (Datenerfassung und Signalaufbereitung) in Studienprojekten</dd>
 
+        <dt><span lang="en">Single-board computers</span><span lang="de">Einplatinencomputer</span></dt>
+        <dd>Raspberry Pi</dd>
+
         <dt><span lang="en">Areas of interest</span><span lang="de">Interessensgebiete</span></dt>
         <dd lang="en">Robotics, autonomous systems, automation, embedded hardware testing, communication networks and data-driven simulation</dd>
         <dd lang="de">Robotik, autonome Systeme, Automatisierung, Test von Embedded-Hardware, Kommunikationsnetze und datengetriebene Simulation</dd>
@@ -234,24 +237,24 @@
             IDS-Industriekamera, die von oben auf das Band blickt.
           </p>
           <ul>
-            <li lang="en"><strong>Built with:</strong> igus Robot Control (iRC) with the CRI interface, Python, OpenCV, IDS uEye XS camera, CAN bus, Ethernet, digital I/O, pneumatic soft gripper, SEW MOVITRAC LTE-B+ inverter</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (iRC) mit CRI-Schnittstelle, Python, OpenCV, IDS-uEye-XS-Kamera, CAN-Bus, Ethernet, digitale E/A, pneumatischer Soft-Greifer, SEW MOVITRAC LTE-B+ Frequenzumrichter</li>
+            <li lang="en"><strong>Built with:</strong> igus Robot Control (iRC) with the CRI interface, Python, OpenCV, IDS uEye XS camera, CAN bus, Ethernet, digital I/O, pneumatic soft gripper, SEW MOVITRAC LTE-B+ inverter, Raspberry Pi 4</li>
+            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (iRC) mit CRI-Schnittstelle, Python, OpenCV, IDS-uEye-XS-Kamera, CAN-Bus, Ethernet, digitale E/A, pneumatischer Soft-Greifer, SEW MOVITRAC LTE-B+ Frequenzumrichter, Raspberry Pi 4</li>
             <li lang="en"><strong>Context:</strong> Hochschule Zittau/Görlitz lab · October 2026 – present</li>
             <li lang="de"><strong>Kontext:</strong> Labor der Hochschule Zittau/Görlitz · Oktober 2026 – heute</li>
             <li lang="en">
               <strong>Status:</strong> the automatic cycle works on the real robot:
               the camera detects an object on the moving conveyor, the belt stops
               when the object reaches the pick zone, and the robot picks it up and
-              drops it off. Next: handling several objects at once and moving the
-              vision system to a Raspberry Pi 4.
+              drops it off. The complete system now runs on a Raspberry Pi 4.
+              Next: handling several objects at once.
             </li>
             <li lang="de">
               <strong>Stand:</strong> Der automatische Zyklus funktioniert am realen
               Roboter: Die Kamera erkennt ein Objekt auf dem laufenden Förderband,
               das Band stoppt, wenn das Objekt die Greifzone erreicht, und der
-              Roboter greift es und legt es ab. Als Nächstes: mehrere Objekte
-              gleichzeitig verarbeiten und die Bildverarbeitung auf einen
-              Raspberry Pi 4 übertragen.
+              Roboter greift es und legt es ab. Das komplette System läuft jetzt
+              auf einem Raspberry Pi 4. Als Nächstes: mehrere Objekte gleichzeitig
+              verarbeiten.
             </li>
             <li lang="en">
               <strong>How it works:</strong> vision in Python with OpenCV (object
@@ -267,6 +270,29 @@
               Objekts). Roboter, Greifer und Förderband werden aus Python über die
               CRI-Schnittstelle von igus gesteuert, und jede Bahn wird gegen eine
               vermessene Arbeitsraumkarte geprüft.
+            </li>
+            <li lang="en">
+              <strong>Raspberry Pi:</strong> set up Raspberry Pi OS (64-bit) —
+              Linux terminal, SSH, apt/pip and Python virtual environments;
+              installed the IDS uEye driver for ARM64 and integrated the camera with
+              Python (pyueye); configured a static-IP Ethernet link to the robot
+              controller (igus CRI); and migrated the vision application from
+              Windows (object detection, grasp point, camera-robot calibration,
+              object tracking and conveyor synchronization). The complete cell —
+              camera, robot, conveyor and gripper — was tested and validated
+              running from the Pi.
+            </li>
+            <li lang="de">
+              <strong>Raspberry Pi:</strong> Raspberry Pi OS (64 Bit) eingerichtet
+              — Linux-Terminal, SSH, apt/pip und virtuelle Python-Umgebungen; den
+              IDS-uEye-Treiber für ARM64 installiert und die Kamera mit Python
+              (pyueye) eingebunden; eine Ethernet-Verbindung mit fester IP zur
+              Robotersteuerung (igus CRI) konfiguriert und die
+              Bildverarbeitungsanwendung von Windows migriert (Objekterkennung,
+              Greifpunkt, Kamera-Roboter-Kalibrierung, Objektverfolgung und
+              Synchronisation mit dem Förderband). Die komplette Zelle — Kamera,
+              Roboter, Förderband und Greifer — wurde vom Pi aus getestet und
+              validiert.
             </li>
             <li lang="en">
               <strong>Goal:</strong> integrate the delta robot, the conveyor and a
