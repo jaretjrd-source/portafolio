@@ -1,16 +1,6 @@
-/* ===================================================
-   Portafolio — Jaret Rubio Delgado
-   Diseño: "Plano de precisión"
-   - Fondo claro y mucho aire; secciones alternas en gris aluminio.
-   - Space Grotesk en todo (auto-alojada), títulos grandes y apretados.
-   - El oro satinado solo aparece donde significa algo: líneas de cota,
-     enlaces, el botón principal y el estado "En curso".
-   - Animaciones: una entrada al cargar (con las llamadas de plano sobre la
-     foto) y revelados suaves al hacer scroll. Todo se apaga con
-     prefers-reduced-motion y sin JavaScript todo se ve normal.
-   =================================================== */
+/* Estilos del portafolio. Las animaciones se apagan con prefers-reduced-motion. */
 
-/* ---------- 0. Tipografía (auto-alojada) ---------- */
+/* Tipografía (auto-alojada) */
 
 @font-face {
   font-family: "Space Grotesk";
@@ -20,7 +10,7 @@
   src: url("../assets/fonts/space-grotesk-latin.woff2") format("woff2");
 }
 
-/* ---------- 1. Variables ---------- */
+/* Variables */
 
 :root {
   /* Color */
@@ -49,7 +39,7 @@
   --suave: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* ---------- 2. Base ---------- */
+/* Base */
 
 *,
 *::before,
@@ -132,7 +122,7 @@ strong {
   padding-inline: var(--margen);
 }
 
-/* ---------- 3. Encabezado y navegación ---------- */
+/* Encabezado y navegación */
 
 .cabecera {
   position: sticky;
@@ -360,7 +350,7 @@ strong {
   }
 }
 
-/* ---------- 4. Botones ---------- */
+/* Botones */
 
 .boton {
   display: inline-flex;
@@ -397,7 +387,7 @@ strong {
   color: var(--blanco);
 }
 
-/* ---------- 5. Hero ---------- */
+/* Hero */
 
 .hero {
   padding-block: clamp(40px, 7vw, 96px) clamp(24px, 4vw, 48px);
@@ -598,7 +588,7 @@ strong {
   }
 }
 
-/* ---------- 6. Secciones ---------- */
+/* Secciones */
 
 .seccion {
   padding-block: clamp(88px, 11vw, 152px);
@@ -668,7 +658,7 @@ strong {
   letter-spacing: -0.02em;
 }
 
-/* ---------- 7. Sobre mí ---------- */
+/* Sobre mí */
 
 .sobre {
   display: grid;
@@ -785,7 +775,7 @@ strong {
   }
 }
 
-/* ---------- 8. Proyectos ---------- */
+/* Proyectos */
 
 .proyecto {
   display: grid;
@@ -984,7 +974,7 @@ strong {
   }
 }
 
-/* ---------- 9. Experiencia ---------- */
+/* Experiencia */
 
 .empleo {
   display: grid;
@@ -1040,7 +1030,7 @@ strong {
   }
 }
 
-/* ---------- 10. Educación ---------- */
+/* Educación */
 
 .estudio {
   display: grid;
@@ -1113,7 +1103,7 @@ strong {
   }
 }
 
-/* ---------- 11. Contacto (cierre en grafito) ---------- */
+/* Contacto (cierre en grafito) */
 
 .seccion--grafito {
   background: var(--grafito);
@@ -1178,7 +1168,7 @@ strong {
   }
 }
 
-/* ---------- 12. Pie ---------- */
+/* Pie */
 
 .pie {
   padding-block: 28px;
@@ -1192,7 +1182,7 @@ strong {
   margin: 0;
 }
 
-/* ---------- 13. Movimiento ---------- */
+/* Movimiento */
 
 /* Entrada del hero al cargar (una sola vez) */
 .js .entra {
@@ -1305,7 +1295,7 @@ strong {
   }
 }
 
-/* ---------- 14. Impresión ---------- */
+/* Impresión */
 
 @media print {
   .cabecera,

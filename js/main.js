@@ -1,19 +1,14 @@
-// ===================================================
-// JavaScript del portafolio
-// 1. Año del pie   2. Idioma EN / DE   3. Menú en teléfono
-// 4. Línea del encabezado al bajar   5. Sección activa en el menú
-// 6. Revelado suave al hacer scroll
-// ===================================================
+// Portafolio: idioma, menú, revelado al hacer scroll y video.
 
 const raiz = document.documentElement;
 
-// ---- 1. Año dinámico en el pie ----
+// Año dinámico en el pie
 const yearEl = document.getElementById("year");
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
 
-// ---- 2. Idioma (inglés / alemán) ----
+// Idioma (inglés / alemán)
 // El CSS muestra solo el idioma de <html lang>. Aquí cambiamos ese atributo,
 // marcamos el botón activo y lo recordamos en el navegador.
 const botonesIdioma = document.querySelectorAll(".idioma button");
@@ -39,7 +34,7 @@ botonesIdioma.forEach((b) => {
   b.addEventListener("click", () => aplicarIdioma(b.dataset.lang));
 });
 
-// ---- 3. Menú desplegable en pantallas chicas ----
+// Menú desplegable en pantallas chicas
 const cabecera = document.getElementById("cabecera");
 const botonMenu = document.querySelector(".menu-boton");
 
@@ -64,19 +59,19 @@ if (botonMenu) {
   });
 }
 
-// ---- 4. Línea fina bajo el encabezado cuando ya bajaste ----
+// Línea fina bajo el encabezado cuando ya bajaste
 function revisarScroll() {
   cabecera.classList.toggle("con-linea", window.scrollY > 8);
 }
 revisarScroll();
 window.addEventListener("scroll", revisarScroll, { passive: true });
 
-// ---- 5 y 6. Observadores (si el navegador los soporta) ----
+// Observadores (si el navegador los soporta)
 const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const revelables = document.querySelectorAll(".revela");
 
 if ("IntersectionObserver" in window) {
-  // 5. Sección activa: subraya en el menú la sección que está a media pantalla
+  // Sección activa: subraya en el menú la sección que está a media pantalla
   const enlaces = new Map();
   document.querySelectorAll('.menu a[href^="#"]').forEach((a) => {
     enlaces.set(a.getAttribute("href").slice(1), a);
@@ -93,7 +88,7 @@ if ("IntersectionObserver" in window) {
   );
   document.querySelectorAll("main section[id]").forEach((s) => observadorSeccion.observe(s));
 
-  // 6. Revelado: cada bloque aparece una sola vez al entrar en pantalla
+  // Revelado: cada bloque aparece una sola vez al entrar en pantalla
   if (sinMovimiento) {
     revelables.forEach((el) => el.classList.add("visible"));
   } else {
@@ -114,7 +109,7 @@ if ("IntersectionObserver" in window) {
   revelables.forEach((el) => el.classList.add("visible"));
 }
 
-// ---- 7. Video del robot delta ----
+// Video del robot delta
 // Sin JavaScript el video trae controles normales. Con JavaScript: se quitan los
 // controles, se reproduce solo cuando está en pantalla (y se pausa al salir, así
 // no gasta datos ni batería) y el botón redondo lo pausa o reanuda.
