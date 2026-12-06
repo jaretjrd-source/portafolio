@@ -7,7 +7,8 @@
   <title>Jaret Rubio Delgado — Portfolio</title>
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
 
   <!-- Vista previa al compartir el enlace (Open Graph / Twitter) -->
   <meta property="og:type" content="website">
@@ -17,10 +18,11 @@
   <meta property="og:image" content="https://jaretjrd-source.github.io/portafolio/assets/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Aplica el idioma guardado antes de pintar la página (evita el parpadeo) -->
-  <script>try{var l=localStorage.getItem('lang');if(l==='en'||l==='de')document.documentElement.lang=l;}catch(e){}</script>
+  <!-- Antes de pintar: marca que hay JavaScript (activa las animaciones) y aplica el idioma guardado -->
+  <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lang');if(l==='en'||l==='de')document.documentElement.lang=l;}catch(e){}</script>
 
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/delta-robot.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -29,16 +31,20 @@
   <!--
     BILINGÜE (inglés / alemán): cada texto visible se escribe dos veces, una con
     lang="en" y otra con lang="de". El CSS muestra solo el idioma activo según
-    <html lang>. El botón "DE/EN" del header cambia <html lang> y lo guarda en el
-    navegador. Los textos que son 100 % nombres propios (p. ej. "Goethe-Zertifikat A2") no se duplican.
+    <html lang>. Los botones EN / DE del encabezado cambian <html lang> y lo guardan
+    en el navegador. Los textos que son 100 % nombres propios (p. ej. "Goethe-Zertifikat A2") no se duplican.
+
+    DISEÑO "Plano de precisión": fondo claro, Space Grotesk, oro satinado solo en
+    líneas de cota, enlaces y el botón principal.
   -->
 
   <a href="#inicio" class="skip-link"><span lang="en">Skip to content</span><span lang="de">Zum Inhalt springen</span></a>
 
-  <header>
-    <div class="header-inner">
-      <a href="#inicio" class="logo">Jaret Rubio Delgado</a>
-      <nav aria-label="Navigation">
+  <header class="cabecera" id="cabecera">
+    <div class="barra">
+      <a href="#inicio" class="marca">Jaret Rubio Delgado</a>
+
+      <nav class="menu" id="menu" aria-label="Navigation">
         <ul>
           <li><a href="#sobre-mi"><span lang="en">About</span><span lang="de">Über mich</span></a></li>
           <li><a href="#proyectos"><span lang="en">Projects</span><span lang="de">Projekte</span></a></li>
@@ -47,403 +53,518 @@
           <li><a href="#contacto"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
         </ul>
       </nav>
-      <button id="lang-toggle" type="button" class="lang-toggle">DE</button>
+
+      <div class="idioma" role="group" aria-label="Language / Sprache">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+      </div>
+
+      <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icono" aria-hidden="true"></span>
+        <span lang="en">Menu</span><span lang="de">Menü</span>
+      </button>
     </div>
   </header>
 
   <main>
 
     <!-- ============ INICIO / HERO ============ -->
-    <section id="inicio">
-      <p class="eyebrow">
-        <span lang="en">Mechatronics Engineering · Tec de Monterrey × Hochschule Zittau/Görlitz</span>
-        <span lang="de">Mechatronik · Tec de Monterrey × Hochschule Zittau/Görlitz</span>
-      </p>
-      <h1>Jaret Rubio Delgado</h1>
-      <p lang="en">
-        Mechatronics Engineering student focused on industrial automation,
-        robotics and systems simulation, with a growing focus on data analysis,
-        AI and full-stack web development.
-      </p>
-      <p lang="de">
-        Mechatronik-Student mit Schwerpunkt auf industrieller Automatisierung,
-        Robotik und Systemsimulation — mit wachsendem Fokus auf Datenanalyse, KI
-        und Full-Stack-Webentwicklung.
-      </p>
-      <ul class="hero-tags" aria-label="Areas / Bereiche">
-        <li><span lang="en">Industrial automation</span><span lang="de">Industrielle Automatisierung</span></li>
-        <li><span lang="en">Robotics</span><span lang="de">Robotik</span></li>
-        <li><span lang="en">Industrial networks</span><span lang="de">Industrielle Netzwerke</span></li>
-        <li><span lang="en">Digital twins</span><span lang="de">Digitale Zwillinge</span></li>
-        <li><span lang="en">Control &amp; simulation</span><span lang="de">Regelung &amp; Simulation</span></li>
-        <li><span lang="en">Data analysis &amp; AI</span><span lang="de">Datenanalyse &amp; KI</span></li>
-        <li><span lang="en">Web development</span><span lang="de">Webentwicklung</span></li>
-      </ul>
-      <p class="hero-botones">
-        <a href="#proyectos" class="btn"><span lang="en">View projects</span><span lang="de">Projekte ansehen</span></a>
-        <a href="assets/CV_Jaret_Rubio.pdf" class="btn btn--secundario" download><span lang="en">Download CV (PDF)</span><span lang="de">Lebenslauf herunterladen (Englisch, PDF)</span></a>
-      </p>
+    <section id="inicio" class="hero">
+      <div class="marco hero-rejilla">
+        <div class="hero-texto">
+          <p class="hero-linea entra" style="--d: 0s">
+            <span lang="en">Mechatronics Engineering · Tec de Monterrey × Hochschule Zittau/Görlitz</span>
+            <span lang="de">Mechatronik · Tec de Monterrey × Hochschule Zittau/Görlitz</span>
+          </p>
+          <h1 class="entra" style="--d: .08s"><span>Jaret</span> <span>Rubio Delgado</span></h1>
+          <p lang="en" class="hero-resumen entra" style="--d: .18s">
+            Mechatronics Engineering student focused on industrial automation,
+            robotics and systems simulation, with a growing focus on data analysis,
+            AI and full-stack web development.
+          </p>
+          <p lang="de" class="hero-resumen entra" style="--d: .18s">
+            Mechatronik-Student mit Schwerpunkt auf industrieller Automatisierung,
+            Robotik und Systemsimulation — mit wachsendem Fokus auf Datenanalyse, KI
+            und Full-Stack-Webentwicklung.
+          </p>
+          <ul class="areas entra" style="--d: .26s" aria-label="Areas / Bereiche">
+            <li><span lang="en">Industrial automation</span><span lang="de">Industrielle Automatisierung</span></li>
+            <li><span lang="en">Robotics</span><span lang="de">Robotik</span></li>
+            <li><span lang="en">Industrial networks</span><span lang="de">Industrielle Netzwerke</span></li>
+            <li><span lang="en">Digital twins</span><span lang="de">Digitale Zwillinge</span></li>
+            <li><span lang="en">Control &amp; simulation</span><span lang="de">Regelung &amp; Simulation</span></li>
+            <li><span lang="en">Data analysis &amp; AI</span><span lang="de">Datenanalyse &amp; KI</span></li>
+            <li><span lang="en">Web development</span><span lang="de">Webentwicklung</span></li>
+          </ul>
+          <p class="acciones entra" style="--d: .34s">
+            <a href="#proyectos" class="boton boton--oro"><span lang="en">View projects</span><span lang="de">Projekte ansehen</span></a>
+            <a href="assets/CV_Jaret_Rubio.pdf" class="boton boton--linea" download><span lang="en">Download CV (PDF)</span><span lang="de">Lebenslauf herunterladen (Englisch, PDF)</span></a>
+          </p>
+        </div>
+
+        <!-- Foto del proyecto actual con llamadas de plano (se dibujan una vez al cargar) -->
+        <figure class="hero-foto entra" style="--d: .2s">
+          <div class="hero-marco">
+            <picture>
+              <source srcset="assets/img/delta-robot.webp" type="image/webp">
+              <img src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" fetchpriority="high">
+            </picture>
+            <svg class="cotas" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
+              <path pathLength="1" style="--d: .9s"  d="M50 33 L58 14 H62" />
+              <path pathLength="1" style="--d: 1.1s" d="M40.8 106 L38 92 H36" />
+              <path pathLength="1" style="--d: 1.3s" d="M58.3 114 L66 104 H70" />
+            </svg>
+            <span class="punto" style="--x: 50%;   --y: 26.4%; --d: .85s" aria-hidden="true"></span>
+            <span class="punto" style="--x: 40.8%; --y: 84.8%; --d: 1.05s" aria-hidden="true"></span>
+            <span class="punto" style="--x: 58.3%; --y: 91.2%; --d: 1.25s" aria-hidden="true"></span>
+            <span class="llamada" style="--x: 62%; --y: 11.2%; --d: 1.35s"><span lang="en">igus drylin delta robot</span><span lang="de">igus-drylin-Deltaroboter</span></span>
+            <span class="llamada llamada--izq" style="--x: 36%; --y: 73.6%; --d: 1.55s"><span lang="en">Pneumatic soft gripper</span><span lang="de">Pneumatischer Soft-Greifer</span></span>
+            <span class="llamada" style="--x: 70%; --y: 83.2%; --d: 1.75s"><span lang="en">Conveyor belt</span><span lang="de">Förderband</span></span>
+          </div>
+          <figcaption>
+            <a href="#proyecto-delta"><span lang="en">Commissioning an igus delta robot with a conveyor belt</span><span lang="de">Inbetriebnahme eines igus-Deltaroboters mit Förderband</span></a>
+            <span class="estado"><span lang="en">In progress</span><span lang="de">Laufend</span></span>
+          </figcaption>
+        </figure>
+      </div>
     </section>
 
     <!-- ============ SOBRE MÍ ============ -->
-    <section id="sobre-mi">
-      <div class="seccion-cabeza">
-        <h2><span lang="en">About me</span><span lang="de">Über mich</span></h2>
-        <p class="seccion-sub"><span lang="en">Engineering where hardware meets software</span><span lang="de">Ingenieurwesen an der Schnittstelle von Hardware und Software</span></p>
+    <section id="sobre-mi" class="seccion">
+      <div class="marco">
+        <div class="seccion-cabeza revela">
+          <h2><span lang="en">About me</span><span lang="de">Über mich</span></h2>
+          <p class="seccion-sub"><span lang="en">Engineering where hardware meets software</span><span lang="de">Ingenieurwesen an der Schnittstelle von Hardware und Software</span></p>
+        </div>
+
+        <div class="sobre">
+          <div class="sobre-texto revela">
+            <p lang="en">
+              I'm Jaret Rubio Delgado, a Mechatronics Engineering student at
+              Tecnológico de Monterrey (Monterrey campus). During the 2026–2027 cycle
+              I'm taking part in the DHIK Electrical Engineering double-degree
+              program: one semester of study at Hochschule Zittau/Görlitz followed by
+              one semester of a professional internship in German industry.
+            </p>
+            <p lang="de">
+              Ich bin Jaret Rubio Delgado und studiere Mechatronik am Tecnológico de
+              Monterrey (Campus Monterrey). Im Studienjahr 2026–2027 nehme ich am
+              DHIK-Doppelabschlussprogramm in Elektrotechnik teil: ein Studiensemester
+              an der Hochschule Zittau/Görlitz, gefolgt von einem Praxissemester in
+              der deutschen Industrie.
+            </p>
+            <p lang="en">
+              I'm drawn to where hardware meets software: industrial automation,
+              robotics, process simulation (digital twins) and industrial
+              communication networks. I'm also increasingly interested in what
+              happens with the data these systems generate: cleaning it, analyzing
+              it and using machine learning to turn it into better engineering
+              decisions. Recently I also started building web
+              applications, aiming to develop my own tools and platforms end to end
+              (frontend and backend).
+            </p>
+            <p lang="de">
+              Mich interessiert die Schnittstelle zwischen Hardware und Software:
+              industrielle Automatisierung, Robotik, Prozesssimulation (digitale
+              Zwillinge) und industrielle Kommunikationsnetze. Außerdem beschäftigt
+              mich zunehmend, was mit den Daten geschieht, die diese Systeme
+              erzeugen: sie zu bereinigen, zu analysieren und mit maschinellem Lernen
+              in bessere technische Entscheidungen zu übersetzen. Seit Kurzem entwickle
+              ich auch Webanwendungen, um eigene Werkzeuge und Plattformen von Anfang
+              bis Ende umzusetzen (Frontend und Backend).
+            </p>
+            <p lang="en">
+              I'm looking for my six-month mandatory internship in Germany and can
+              start from February 2027. I'm open to a wide range of fields — such as robotics and
+              automation, smart factory and data, control and simulation, or
+              electronics and testing — and eager to learn and contribute wherever I
+              can add value.
+            </p>
+            <p lang="de">
+              Ich suche mein sechsmonatiges Pflichtpraktikum in Deutschland und kann
+              ab Februar 2027 beginnen. Ich bin offen für ein breites Spektrum an Bereichen — etwa
+              Robotik und Automatisierung, Smart Factory und Daten, Regelung und
+              Simulation oder Elektronik und Test — und möchte dort lernen und
+              mitarbeiten, wo ich einen Beitrag leisten kann.
+            </p>
+          </div>
+
+          <!-- Datos rápidos -->
+          <aside class="ficha revela" aria-label="At a glance / Auf einen Blick">
+            <p class="ficha-titulo"><span lang="en">At a glance</span><span lang="de">Auf einen Blick</span></p>
+            <dl>
+              <div>
+                <dt><span lang="en">Studies</span><span lang="de">Studium</span></dt>
+                <dd><span lang="en">B.S. Mechatronics Engineering, Tec de Monterrey · expected 2028</span><span lang="de">Bachelor Mechatronik, Tec de Monterrey · voraussichtlich 2028</span></dd>
+              </div>
+              <div>
+                <dt><span lang="en">Currently</span><span lang="de">Aktuell</span></dt>
+                <dd><span lang="en">DHIK double degree at Hochschule Zittau/Görlitz</span><span lang="de">DHIK-Doppelabschluss an der Hochschule Zittau/Görlitz</span></dd>
+              </div>
+              <div>
+                <dt><span lang="en">Internship</span><span lang="de">Praktikum</span></dt>
+                <dd><span lang="en">6 months · available from February 2027</span><span lang="de">6 Monate · verfügbar ab Februar 2027</span></dd>
+              </div>
+              <div>
+                <dt><span lang="en">Languages</span><span lang="de">Sprachen</span></dt>
+                <dd><span lang="en">Spanish · English C1 · German A2</span><span lang="de">Spanisch · Englisch C1 · Deutsch A2</span></dd>
+              </div>
+              <div>
+                <dt><span lang="en">Location</span><span lang="de">Standort</span></dt>
+                <dd><span lang="en">Zittau, Germany</span><span lang="de">Zittau, Deutschland</span></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <h3 class="subtitulo revela"><span lang="en">Skills</span><span lang="de">Kenntnisse</span></h3>
+        <dl class="tabla revela">
+          <dt><span lang="en">Programming</span><span lang="de">Programmierung</span></dt>
+          <dd>Python (OpenCV), C/C++, MATLAB, Git/GitHub</dd>
+
+          <dt><span lang="en">Web Development (self-directed project)</span><span lang="de">Webentwicklung (eigenes Projekt)</span></dt>
+          <dd>TypeScript, Angular, NestJS, PostgreSQL</dd>
+
+          <dt><span lang="en">Industrial / Automation</span><span lang="de">Industrie / Automatisierung</span></dt>
+          <dd lang="en">PLC (Siemens, Allen-Bradley/Rockwell, Schneider Electric), Ladder Logic, Universal Robots (UR), igus delta robot, Cognex machine vision</dd>
+          <dd lang="de">SPS (Siemens, Allen-Bradley/Rockwell, Schneider Electric), Kontaktplan (Ladder Logic), Universal Robots (UR), igus-Deltaroboter, Cognex-Bildverarbeitung</dd>
+
+          <dt><span lang="en">Simulation &amp; CAD</span><span lang="de">Simulation &amp; CAD</span></dt>
+          <dd lang="en">SolidWorks, Autodesk Inventor, MATLAB/Simulink, RobotStudio (ABB), Tecnomatix Plant Simulation, Process Simulate (Siemens), 3D printing (Bambu Studio)</dd>
+          <dd lang="de">SolidWorks, Autodesk Inventor, MATLAB/Simulink, RobotStudio (ABB), Tecnomatix Plant Simulation, Process Simulate (Siemens), 3D-Druck (Bambu Studio)</dd>
+
+          <dt><span lang="en">Microcontrollers</span><span lang="de">Mikrocontroller</span></dt>
+          <dd lang="en">Basic experience with STM32 (data acquisition and signal conditioning) in academic projects</dd>
+          <dd lang="de">Grundkenntnisse mit STM32 (Datenerfassung und Signalaufbereitung) in Studienprojekten</dd>
+
+          <dt><span lang="en">Single-board computers</span><span lang="de">Einplatinencomputer</span></dt>
+          <dd>Raspberry Pi</dd>
+
+          <dt><span lang="en">Areas of interest</span><span lang="de">Interessensgebiete</span></dt>
+          <dd lang="en">Robotics, autonomous systems, automation, embedded hardware testing, communication networks and data-driven simulation</dd>
+          <dd lang="de">Robotik, autonome Systeme, Automatisierung, Test von Embedded-Hardware, Kommunikationsnetze und datengetriebene Simulation</dd>
+
+          <dt><span lang="en">Languages</span><span lang="de">Sprachen</span></dt>
+          <dd lang="en">Spanish (native), English (C1), German (A2 — Goethe A2)</dd>
+          <dd lang="de">Spanisch (Muttersprache), Englisch (C1), Deutsch (A2 — Goethe A2)</dd>
+        </dl>
       </div>
-
-      <div class="about-grid">
-      <div class="about-text">
-          <p lang="en">
-            I'm Jaret Rubio Delgado, a Mechatronics Engineering student at
-            Tecnológico de Monterrey (Monterrey campus). During the 2026–2027 cycle
-            I'm taking part in the DHIK Electrical Engineering double-degree
-            program: one semester of study at Hochschule Zittau/Görlitz followed by
-            one semester of a professional internship in German industry.
-          </p>
-          <p lang="de">
-            Ich bin Jaret Rubio Delgado und studiere Mechatronik am Tecnológico de
-            Monterrey (Campus Monterrey). Im Studienjahr 2026–2027 nehme ich am
-            DHIK-Doppelabschlussprogramm in Elektrotechnik teil: ein Studiensemester
-            an der Hochschule Zittau/Görlitz, gefolgt von einem Praxissemester in
-            der deutschen Industrie.
-          </p>
-          <p lang="en">
-            I'm drawn to where hardware meets software: industrial automation,
-            robotics, process simulation (digital twins) and industrial
-            communication networks. I'm also increasingly interested in what
-            happens with the data these systems generate: cleaning it, analyzing
-            it and using machine learning to turn it into better engineering
-            decisions. Recently I also started building web
-            applications, aiming to develop my own tools and platforms end to end
-            (frontend and backend).
-          </p>
-          <p lang="de">
-            Mich interessiert die Schnittstelle zwischen Hardware und Software:
-            industrielle Automatisierung, Robotik, Prozesssimulation (digitale
-            Zwillinge) und industrielle Kommunikationsnetze. Außerdem beschäftigt
-            mich zunehmend, was mit den Daten geschieht, die diese Systeme
-            erzeugen: sie zu bereinigen, zu analysieren und mit maschinellem Lernen
-            in bessere technische Entscheidungen zu übersetzen. Seit Kurzem entwickle
-            ich auch Webanwendungen, um eigene Werkzeuge und Plattformen von Anfang
-            bis Ende umzusetzen (Frontend und Backend).
-          </p>
-          <p lang="en">
-            I'm looking for my six-month mandatory internship in Germany and can
-            start from February 2027. I'm open to a wide range of fields — such as robotics and
-            automation, smart factory and data, control and simulation, or
-            electronics and testing — and eager to learn and contribute wherever I
-            can add value.
-          </p>
-          <p lang="de">
-            Ich suche mein sechsmonatiges Pflichtpraktikum in Deutschland und kann
-            ab Februar 2027 beginnen. Ich bin offen für ein breites Spektrum an Bereichen — etwa
-            Robotik und Automatisierung, Smart Factory und Daten, Regelung und
-            Simulation oder Elektronik und Test — und möchte dort lernen und
-            mitarbeiten, wo ich einen Beitrag leisten kann.
-          </p>
-      </div>
-
-        <!-- Datos rápidos (a la derecha del texto) -->
-        <aside class="ficha" aria-label="At a glance / Auf einen Blick">
-          <p class="ficha__titulo"><span lang="en">At a glance</span><span lang="de">Auf einen Blick</span></p>
-          <dl class="ficha__datos">
-            <div>
-              <dt><span lang="en">Studies</span><span lang="de">Studium</span></dt>
-              <dd><span lang="en">B.S. Mechatronics Engineering, Tec de Monterrey · expected 2028</span><span lang="de">Bachelor Mechatronik, Tec de Monterrey · voraussichtlich 2028</span></dd>
-            </div>
-            <div>
-              <dt><span lang="en">Currently</span><span lang="de">Aktuell</span></dt>
-              <dd><span lang="en">DHIK double degree at Hochschule Zittau/Görlitz</span><span lang="de">DHIK-Doppelabschluss an der Hochschule Zittau/Görlitz</span></dd>
-            </div>
-            <div>
-              <dt><span lang="en">Internship</span><span lang="de">Praktikum</span></dt>
-              <dd><span lang="en">6 months · available from February 2027</span><span lang="de">6 Monate · verfügbar ab Februar 2027</span></dd>
-            </div>
-            <div>
-              <dt><span lang="en">Languages</span><span lang="de">Sprachen</span></dt>
-              <dd><span lang="en">Spanish · English C1 · German A2</span><span lang="de">Spanisch · Englisch C1 · Deutsch A2</span></dd>
-            </div>
-            <div>
-              <dt><span lang="en">Location</span><span lang="de">Standort</span></dt>
-              <dd><span lang="en">Zittau, Germany</span><span lang="de">Zittau, Deutschland</span></dd>
-            </div>
-          </dl>
-        </aside>
-      </div>
-
-      <h3><span lang="en">Skills</span><span lang="de">Kenntnisse</span></h3>
-      <dl>
-        <dt><span lang="en">Programming</span><span lang="de">Programmierung</span></dt>
-        <dd>Python (OpenCV), C/C++, MATLAB, Git/GitHub</dd>
-
-        <dt><span lang="en">Web Development (self-directed project)</span><span lang="de">Webentwicklung (eigenes Projekt)</span></dt>
-        <dd>TypeScript, Angular, NestJS, PostgreSQL</dd>
-
-        <dt><span lang="en">Industrial / Automation</span><span lang="de">Industrie / Automatisierung</span></dt>
-        <dd lang="en">PLC (Siemens, Allen-Bradley/Rockwell, Schneider Electric), Ladder Logic, Universal Robots (UR), igus delta robot, Cognex machine vision</dd>
-        <dd lang="de">SPS (Siemens, Allen-Bradley/Rockwell, Schneider Electric), Kontaktplan (Ladder Logic), Universal Robots (UR), igus-Deltaroboter, Cognex-Bildverarbeitung</dd>
-
-        <dt><span lang="en">Simulation &amp; CAD</span><span lang="de">Simulation &amp; CAD</span></dt>
-        <dd lang="en">SolidWorks, Autodesk Inventor, MATLAB/Simulink, RobotStudio (ABB), Tecnomatix Plant Simulation, Process Simulate (Siemens), 3D printing (Bambu Studio)</dd>
-        <dd lang="de">SolidWorks, Autodesk Inventor, MATLAB/Simulink, RobotStudio (ABB), Tecnomatix Plant Simulation, Process Simulate (Siemens), 3D-Druck (Bambu Studio)</dd>
-
-        <dt><span lang="en">Microcontrollers</span><span lang="de">Mikrocontroller</span></dt>
-        <dd lang="en">Basic experience with STM32 (data acquisition and signal conditioning) in academic projects</dd>
-        <dd lang="de">Grundkenntnisse mit STM32 (Datenerfassung und Signalaufbereitung) in Studienprojekten</dd>
-
-        <dt><span lang="en">Single-board computers</span><span lang="de">Einplatinencomputer</span></dt>
-        <dd>Raspberry Pi</dd>
-
-        <dt><span lang="en">Areas of interest</span><span lang="de">Interessensgebiete</span></dt>
-        <dd lang="en">Robotics, autonomous systems, automation, embedded hardware testing, communication networks and data-driven simulation</dd>
-        <dd lang="de">Robotik, autonome Systeme, Automatisierung, Test von Embedded-Hardware, Kommunikationsnetze und datengetriebene Simulation</dd>
-
-        <dt><span lang="en">Languages</span><span lang="de">Sprachen</span></dt>
-        <dd lang="en">Spanish (native), English (C1), German (A2 — Goethe A2)</dd>
-        <dd lang="de">Spanisch (Muttersprache), Englisch (C1), Deutsch (A2 — Goethe A2)</dd>
-      </dl>
     </section>
 
     <!-- ============ PROYECTOS ============ -->
-    <section id="proyectos">
-      <div class="seccion-cabeza">
-        <h2><span lang="en">Projects</span><span lang="de">Projekte</span></h2>
-        <p class="seccion-sub"><span lang="en">Automation, robotics, simulation and control</span><span lang="de">Automatisierung, Robotik, Simulation und Regelung</span></p>
+    <section id="proyectos" class="seccion seccion--aluminio">
+      <div class="marco">
+        <div class="seccion-cabeza revela">
+          <h2><span lang="en">Projects</span><span lang="de">Projekte</span></h2>
+          <p class="seccion-sub"><span lang="en">Automation, robotics, simulation and control</span><span lang="de">Automatisierung, Robotik, Simulation und Regelung</span></p>
+        </div>
+
+        <article class="proyecto" id="proyecto-delta">
+          <figure class="proyecto-foto revela">
+            <picture>
+              <source srcset="assets/img/delta-robot.webp" type="image/webp">
+              <img loading="lazy" src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" style="object-position: 45% 70%">
+            </picture>
+          </figure>
+          <div class="proyecto-cuerpo revela">
+            <p class="estado"><span lang="en">In progress</span><span lang="de">Laufend</span></p>
+            <h3><span lang="en">Commissioning an igus delta robot with a conveyor belt</span><span lang="de">Inbetriebnahme eines igus-Deltaroboters mit Förderband</span></h3>
+            <p lang="en">
+              A lab project at Hochschule Zittau/Görlitz, part of my double-degree
+              coursework. I am commissioning a low-cost automation cell: an igus
+              drylin delta robot on a conveyor belt, with an IDS industrial camera
+              looking down at the belt.
+            </p>
+            <p lang="de">
+              Ein Laborprojekt an der Hochschule Zittau/Görlitz im Rahmen meines
+              Doppelabschlussprogramms. Ich nehme eine Low-Cost-Automatisierungszelle
+              in Betrieb: einen igus-drylin-Deltaroboter an einem Förderband, mit
+              einer IDS-Industriekamera, die von oben auf das Band blickt.
+            </p>
+            <dl class="datos">
+              <div>
+                <dt><span lang="en">Built with</span><span lang="de">Umgesetzt mit</span></dt>
+                <dd lang="en">igus Robot Control (CRI), Python, OpenCV, IDS uEye camera, Raspberry Pi 4, pneumatic soft gripper, SEW inverter</dd>
+                <dd lang="de">igus Robot Control (CRI), Python, OpenCV, IDS-uEye-Kamera, Raspberry Pi 4, pneumatischer Soft-Greifer, SEW-Frequenzumrichter</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Context</span><span lang="de">Kontext</span></dt>
+                <dd lang="en">Hochschule Zittau/Görlitz lab · October 2026 – present</dd>
+                <dd lang="de">Labor der Hochschule Zittau/Görlitz · Oktober 2026 – heute</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Status</span><span lang="de">Stand</span></dt>
+                <dd lang="en">The automatic cycle works on the real robot and runs entirely on a Raspberry Pi 4: the camera detects an object on the moving belt and computes its grasp point, and the robot picks it up and drops it off. Next: handling several objects at once.</dd>
+                <dd lang="de">Der automatische Zyklus funktioniert am realen Roboter und läuft komplett auf einem Raspberry Pi 4: Die Kamera erkennt ein Objekt auf dem laufenden Band und berechnet den Greifpunkt, der Roboter greift es und legt es ab. Als Nächstes: mehrere Objekte gleichzeitig verarbeiten.</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Goal</span><span lang="de">Ziel</span></dt>
+                <dd lang="en">A system that detects moving objects on the belt and sorts them into the right bin, as a demonstrator for the RoSa-ReCycle project.</dd>
+                <dd lang="de">Ein System, das bewegte Objekte auf dem Band erkennt und in den richtigen Behälter sortiert — als Demonstrator für das Projekt RoSa-ReCycle.</dd>
+              </div>
+            </dl>
+            <p lang="en" class="nota"><em>
+              I had previously built a pick-and-place application with a Cognex camera
+              and an xArm robot.
+            </em></p>
+            <p lang="de" class="nota"><em>
+              Zuvor habe ich bereits eine Pick-and-Place-Anwendung mit einer
+              Cognex-Kamera und einem xArm-Roboter umgesetzt.
+            </em></p>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <figure class="proyecto-foto revela">
+            <picture>
+              <source srcset="assets/img/celda-robotica.webp" type="image/webp">
+              <img loading="lazy" src="assets/img/celda-robotica.jpg" alt="RobotStudio simulation of a robotic cell with ABB robots, conveyors and safety fencing." width="1280" height="958">
+            </picture>
+          </figure>
+          <div class="proyecto-cuerpo revela">
+            <h3><span lang="en">Robotic cell — proposal and simulation</span><span lang="de">Roboterzelle — Konzept und Simulation</span></h3>
+            <p lang="en">
+              A university course project at Tecnológico de Monterrey, with ABB as the
+              industry partner. As a team we developed the proposal for an industrial
+              robotic cell and validated it through simulation in RobotStudio: layout
+              definition, robot reach, and operation sequence.
+            </p>
+            <p lang="de">
+              Ein Studienprojekt am Tecnológico de Monterrey mit ABB als
+              Industriepartner. Im Team haben wir das Konzept einer industriellen
+              Roboterzelle entwickelt und durch Simulation in RobotStudio validiert:
+              Layout, Reichweite des Roboters und Ablaufsequenz.
+            </p>
+            <dl class="datos">
+              <div>
+                <dt><span lang="en">Built with</span><span lang="de">Umgesetzt mit</span></dt>
+                <dd>RobotStudio (ABB)</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Context</span><span lang="de">Kontext</span></dt>
+                <dd lang="en">Academic team project, Tecnológico de Monterrey · industry partner: ABB</dd>
+                <dd lang="de">Akademisches Teamprojekt, Tecnológico de Monterrey · Industriepartner: ABB</dd>
+              </div>
+              <div>
+                <dt><span lang="en">My role</span><span lang="de">Meine Rolle</span></dt>
+                <dd lang="en">Proposal development and simulation</dd>
+                <dd lang="de">Entwicklung des Konzepts und der Simulation</dd>
+              </div>
+            </dl>
+            <p lang="en" class="nota"><em>Proposal and simulation only; no implementation or partner-internal data.</em></p>
+            <p lang="de" class="nota"><em>Nur Konzept und Simulation; keine Umsetzung und keine internen Daten des Partners.</em></p>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <figure class="proyecto-foto revela">
+            <picture>
+              <source srcset="assets/img/gemelo-digital.webp" type="image/webp">
+              <img loading="lazy" src="assets/img/gemelo-digital.jpg" alt="Process Simulate model of a production line with conveyors, boxes and a workstation." width="1280" height="718" style="object-position: 40% 50%">
+            </picture>
+          </figure>
+          <div class="proyecto-cuerpo revela">
+            <h3><span lang="en">Digital twin of a production line</span><span lang="de">Digitaler Zwilling einer Produktionslinie</span></h3>
+            <p lang="en">
+              A university course project at Tecnológico de Monterrey, with Carrier as
+              the industry partner. We built the digital twin of a production line to
+              model the current state and compare improvement proposals on the process
+              flow.
+            </p>
+            <p lang="de">
+              Ein Studienprojekt am Tecnológico de Monterrey mit Carrier als
+              Industriepartner. Wir haben den digitalen Zwilling einer
+              Produktionslinie erstellt, um den Ist-Zustand abzubilden und
+              Verbesserungsvorschläge für den Prozessablauf zu vergleichen.
+            </p>
+            <dl class="datos">
+              <div>
+                <dt><span lang="en">Built with</span><span lang="de">Umgesetzt mit</span></dt>
+                <dd lang="en">Tecnomatix Plant Simulation and Process Simulate (Siemens)</dd>
+                <dd lang="de">Tecnomatix Plant Simulation und Process Simulate (Siemens)</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Context</span><span lang="de">Kontext</span></dt>
+                <dd lang="en">Academic team project, Tecnológico de Monterrey · industry partner: Carrier</dd>
+                <dd lang="de">Akademisches Teamprojekt, Tecnológico de Monterrey · Industriepartner: Carrier</dd>
+              </div>
+              <div>
+                <dt><span lang="en">My role</span><span lang="de">Meine Rolle</span></dt>
+                <dd lang="en">Digital twin modeling and scenario analysis</dd>
+                <dd lang="de">Modellierung des digitalen Zwillings und Szenarioanalyse</dd>
+              </div>
+            </dl>
+            <p lang="en" class="nota"><em>Proposal and simulation only; no partner production data.</em></p>
+            <p lang="de" class="nota"><em>Nur Konzept und Simulation; keine Produktionsdaten des Partners.</em></p>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <figure class="proyecto-foto revela">
+            <picture>
+              <source srcset="assets/img/carrito-control.webp" type="image/webp">
+              <img loading="lazy" src="assets/img/carrito-control.jpg" alt="The two-motor vehicle: an Arduino Uno, an H-bridge motor driver and the wiring mounted on a four-wheel chassis." width="1040" height="740" style="object-position: 50% 70%">
+            </picture>
+          </figure>
+          <div class="proyecto-cuerpo revela">
+            <h3><span lang="en">Digital speed control of a two-motor autonomous vehicle</span><span lang="de">Digitale Drehzahlregelung eines autonomen Fahrzeugs mit zwei Motoren</span></h3>
+            <p lang="en">
+              A team project for the Control Systems Design course, within the
+              challenge "Redesign of the Mobility Strategies of a Mars Explorer
+              Vehicle". The goal: keep the speed (RPM) of the vehicle's two DC motors
+              stable so it follows a uniform path to a target point, even under
+              disturbances.
+            </p>
+            <p lang="de">
+              Ein Teamprojekt im Kurs Control Systems Design (Regelungsentwurf) im
+              Rahmen der Challenge „Neugestaltung der Mobilitätsstrategien eines
+              Mars-Erkundungsfahrzeugs“. Ziel: die Drehzahl der beiden
+              Gleichstrommotoren stabil zu halten, damit das Fahrzeug auch bei
+              Störungen gleichmäßig zu einem Zielpunkt fährt.
+            </p>
+            <dl class="datos">
+              <div>
+                <dt><span lang="en">Built with</span><span lang="de">Umgesetzt mit</span></dt>
+                <dd lang="en">MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, encoders, H-bridge</dd>
+                <dd lang="de">MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, Encoder, H-Brücke</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Context</span><span lang="de">Kontext</span></dt>
+                <dd lang="en">Control Systems Design (MR2025), Tecnológico de Monterrey · team of 3 · October 2025</dd>
+                <dd lang="de">Control Systems Design (MR2025), Tecnológico de Monterrey · Team aus 3 Studierenden · Oktober 2025</dd>
+              </div>
+              <div>
+                <dt><span lang="en">What we did</span><span lang="de">Vorgehen</span></dt>
+                <dd lang="en">Modeled each motor from a step test (first order plus dead time) and compared it with a PRBS + least-squares model; then designed an independent digital Dahlin controller for each motor (T = 50 ms), implemented on an Arduino with real-time RPM monitoring over Bluetooth.</dd>
+                <dd lang="de">Jeden Motor per Sprungversuch modelliert (erste Ordnung mit Totzeit) und mit einem PRBS-Modell nach der Methode der kleinsten Quadrate verglichen; dann für jeden Motor einen eigenen digitalen Dahlin-Regler entworfen (T = 50 ms), auf einem Arduino umgesetzt, mit Echtzeit-Drehzahlüberwachung per Bluetooth.</dd>
+              </div>
+              <div>
+                <dt><span lang="en">Result</span><span lang="de">Ergebnis</span></dt>
+                <dd lang="en">The step-test model performed better on the real vehicle, because the PRBS data had been recorded with the wheels off the ground.</dd>
+                <dd lang="de">Das Modell aus dem Sprungversuch funktionierte am realen Fahrzeug besser, da die PRBS-Daten mit angehobenen Rädern aufgenommen worden waren.</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
       </div>
-
-      <article>
-        <img loading="lazy" class="project-photo" src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680">
-        <div class="project-body">
-          <h3>
-            <span lang="en">Commissioning an igus delta robot with a conveyor belt</span><span lang="de">Inbetriebnahme eines igus-Deltaroboters mit Förderband</span>
-            <span class="estado-proyecto"><span lang="en">In progress</span><span lang="de">Laufend</span></span>
-          </h3>
-          <p lang="en">
-            A lab project at Hochschule Zittau/Görlitz, part of my double-degree
-            coursework. I am commissioning a low-cost automation cell: an igus
-            drylin delta robot on a conveyor belt, with an IDS industrial camera
-            looking down at the belt.
-          </p>
-          <p lang="de">
-            Ein Laborprojekt an der Hochschule Zittau/Görlitz im Rahmen meines
-            Doppelabschlussprogramms. Ich nehme eine Low-Cost-Automatisierungszelle
-            in Betrieb: einen igus-drylin-Deltaroboter an einem Förderband, mit
-            einer IDS-Industriekamera, die von oben auf das Band blickt.
-          </p>
-          <ul>
-            <li lang="en"><strong>Built with:</strong> igus Robot Control (CRI), Python, OpenCV, IDS uEye camera, Raspberry Pi 4, pneumatic soft gripper, SEW inverter</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> igus Robot Control (CRI), Python, OpenCV, IDS-uEye-Kamera, Raspberry Pi 4, pneumatischer Soft-Greifer, SEW-Frequenzumrichter</li>
-            <li lang="en"><strong>Context:</strong> Hochschule Zittau/Görlitz lab · October 2026 – present</li>
-            <li lang="de"><strong>Kontext:</strong> Labor der Hochschule Zittau/Görlitz · Oktober 2026 – heute</li>
-            <li lang="en"><strong>Status:</strong> the automatic cycle works on the real robot and runs entirely on a Raspberry Pi 4: the camera detects an object on the moving belt and computes its grasp point, and the robot picks it up and drops it off. Next: handling several objects at once.</li>
-            <li lang="de"><strong>Stand:</strong> Der automatische Zyklus funktioniert am realen Roboter und läuft komplett auf einem Raspberry Pi 4: Die Kamera erkennt ein Objekt auf dem laufenden Band und berechnet den Greifpunkt, der Roboter greift es und legt es ab. Als Nächstes: mehrere Objekte gleichzeitig verarbeiten.</li>
-            <li lang="en"><strong>Goal:</strong> a system that detects moving objects on the belt and sorts them into the right bin, as a demonstrator for the RoSa-ReCycle project.</li>
-            <li lang="de"><strong>Ziel:</strong> ein System, das bewegte Objekte auf dem Band erkennt und in den richtigen Behälter sortiert — als Demonstrator für das Projekt RoSa-ReCycle.</li>
-          </ul>
-          <p lang="en"><em>
-            I had previously built a pick-and-place application with a Cognex camera
-            and an xArm robot.
-          </em></p>
-          <p lang="de"><em>
-            Zuvor habe ich bereits eine Pick-and-Place-Anwendung mit einer
-            Cognex-Kamera und einem xArm-Roboter umgesetzt.
-          </em></p>
-        </div>
-      </article>
-
-      <article>
-        <img loading="lazy" src="assets/img/celda-robotica.jpg" alt="RobotStudio simulation of a robotic cell with ABB robots, conveyors and safety fencing." width="1280" height="958">
-        <div class="project-body">
-          <h3><span lang="en">Robotic cell — proposal and simulation</span><span lang="de">Roboterzelle — Konzept und Simulation</span></h3>
-          <p lang="en">
-            A university course project at Tecnológico de Monterrey, with ABB as the
-            industry partner. As a team we developed the proposal for an industrial
-            robotic cell and validated it through simulation in RobotStudio: layout
-            definition, robot reach, and operation sequence.
-          </p>
-          <p lang="de">
-            Ein Studienprojekt am Tecnológico de Monterrey mit ABB als
-            Industriepartner. Im Team haben wir das Konzept einer industriellen
-            Roboterzelle entwickelt und durch Simulation in RobotStudio validiert:
-            Layout, Reichweite des Roboters und Ablaufsequenz.
-          </p>
-          <ul>
-            <li lang="en"><strong>Built with:</strong> RobotStudio (ABB)</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> RobotStudio (ABB)</li>
-            <li lang="en"><strong>Context:</strong> academic team project, Tecnológico de Monterrey · industry partner: ABB</li>
-            <li lang="de"><strong>Kontext:</strong> akademisches Teamprojekt, Tecnológico de Monterrey · Industriepartner: ABB</li>
-            <li lang="en"><strong>My role:</strong> proposal development and simulation</li>
-            <li lang="de"><strong>Meine Rolle:</strong> Entwicklung des Konzepts und der Simulation</li>
-          </ul>
-          <p lang="en"><em>Proposal and simulation only; no implementation or partner-internal data.</em></p>
-          <p lang="de"><em>Nur Konzept und Simulation; keine Umsetzung und keine internen Daten des Partners.</em></p>
-        </div>
-      </article>
-
-      <article>
-        <img loading="lazy" src="assets/img/gemelo-digital.jpg" alt="Process Simulate model of a production line with conveyors, boxes and a workstation." width="1280" height="718">
-        <div class="project-body">
-          <h3><span lang="en">Digital twin of a production line</span><span lang="de">Digitaler Zwilling einer Produktionslinie</span></h3>
-          <p lang="en">
-            A university course project at Tecnológico de Monterrey, with Carrier as
-            the industry partner. We built the digital twin of a production line to
-            model the current state and compare improvement proposals on the process
-            flow.
-          </p>
-          <p lang="de">
-            Ein Studienprojekt am Tecnológico de Monterrey mit Carrier als
-            Industriepartner. Wir haben den digitalen Zwilling einer
-            Produktionslinie erstellt, um den Ist-Zustand abzubilden und
-            Verbesserungsvorschläge für den Prozessablauf zu vergleichen.
-          </p>
-          <ul>
-            <li lang="en"><strong>Built with:</strong> Tecnomatix Plant Simulation and Process Simulate (Siemens)</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> Tecnomatix Plant Simulation und Process Simulate (Siemens)</li>
-            <li lang="en"><strong>Context:</strong> academic team project, Tecnológico de Monterrey · industry partner: Carrier</li>
-            <li lang="de"><strong>Kontext:</strong> akademisches Teamprojekt, Tecnológico de Monterrey · Industriepartner: Carrier</li>
-            <li lang="en"><strong>My role:</strong> digital twin modeling and scenario analysis</li>
-            <li lang="de"><strong>Meine Rolle:</strong> Modellierung des digitalen Zwillings und Szenarioanalyse</li>
-          </ul>
-          <p lang="en"><em>Proposal and simulation only; no partner production data.</em></p>
-          <p lang="de"><em>Nur Konzept und Simulation; keine Produktionsdaten des Partners.</em></p>
-        </div>
-      </article>
-
-      <article>
-        <img loading="lazy" class="project-photo" src="assets/img/carrito-control.jpg" alt="The two-motor vehicle: an Arduino Uno, an H-bridge motor driver and the wiring mounted on a four-wheel chassis." width="1040" height="740">
-        <div class="project-body">
-          <h3><span lang="en">Digital speed control of a two-motor autonomous vehicle</span><span lang="de">Digitale Drehzahlregelung eines autonomen Fahrzeugs mit zwei Motoren</span></h3>
-          <p lang="en">
-            A team project for the Control Systems Design course, within the
-            challenge "Redesign of the Mobility Strategies of a Mars Explorer
-            Vehicle". The goal: keep the speed (RPM) of the vehicle's two DC motors
-            stable so it follows a uniform path to a target point, even under
-            disturbances.
-          </p>
-          <p lang="de">
-            Ein Teamprojekt im Kurs Control Systems Design (Regelungsentwurf) im
-            Rahmen der Challenge „Neugestaltung der Mobilitätsstrategien eines
-            Mars-Erkundungsfahrzeugs“. Ziel: die Drehzahl der beiden
-            Gleichstrommotoren stabil zu halten, damit das Fahrzeug auch bei
-            Störungen gleichmäßig zu einem Zielpunkt fährt.
-          </p>
-          <ul>
-            <li lang="en"><strong>Built with:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, encoders, H-bridge</li>
-            <li lang="de"><strong>Umgesetzt mit:</strong> MATLAB, Arduino (C/C++), Excel, Visual Studio, Bluetooth HC-06, Encoder, H-Brücke</li>
-            <li lang="en"><strong>Context:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · team of 3 · October 2025</li>
-            <li lang="de"><strong>Kontext:</strong> Control Systems Design (MR2025), Tecnológico de Monterrey · Team aus 3 Studierenden · Oktober 2025</li>
-            <li lang="en"><strong>What we did:</strong> modeled each motor from a step test (first order plus dead time) and compared it with a PRBS + least-squares model; then designed an independent digital Dahlin controller for each motor (T = 50 ms), implemented on an Arduino with real-time RPM monitoring over Bluetooth.</li>
-            <li lang="de"><strong>Vorgehen:</strong> jeden Motor per Sprungversuch modelliert (erste Ordnung mit Totzeit) und mit einem PRBS-Modell nach der Methode der kleinsten Quadrate verglichen; dann für jeden Motor einen eigenen digitalen Dahlin-Regler entworfen (T = 50 ms), auf einem Arduino umgesetzt, mit Echtzeit-Drehzahlüberwachung per Bluetooth.</li>
-            <li lang="en"><strong>Result:</strong> the step-test model performed better on the real vehicle, because the PRBS data had been recorded with the wheels off the ground.</li>
-            <li lang="de"><strong>Ergebnis:</strong> Das Modell aus dem Sprungversuch funktionierte am realen Fahrzeug besser, da die PRBS-Daten mit angehobenen Rädern aufgenommen worden waren.</li>
-          </ul>
-        </div>
-      </article>
     </section>
 
     <!-- ============ EXPERIENCIA ============ -->
-    <section id="experiencia">
-      <div class="seccion-cabeza">
-        <h2><span lang="en">Experience</span><span lang="de">Erfahrung</span></h2>
-        <p class="seccion-sub"><span lang="en">Industrial networking research</span><span lang="de">Forschung zu industriellen Netzwerken</span></p>
-      </div>
+    <section id="experiencia" class="seccion">
+      <div class="marco">
+        <div class="seccion-cabeza revela">
+          <h2><span lang="en">Experience</span><span lang="de">Erfahrung</span></h2>
+          <p class="seccion-sub"><span lang="en">Industrial networking research</span><span lang="de">Forschung zu industriellen Netzwerken</span></p>
+        </div>
 
-      <article>
-        <h3><span lang="en">Industrial Networks Research Intern</span><span lang="de">Praktikant · Forschung zu industriellen Netzwerken</span></h3>
-        <p lang="en"><strong>Neoterra Lumina</strong> · Hermosillo, Sonora, Mexico · June 2026 – September 2026 (3 months)</p>
-        <p lang="de"><strong>Neoterra Lumina</strong> · Hermosillo, Sonora, Mexiko · Juni 2026 – September 2026 (3 Monate)</p>
-        <ul>
-          <li lang="en">Researched and gathered information on industrial networking devices (industrial computers and gateways) for data acquisition and upload to the cloud.</li>
-          <li lang="de">Recherche zu industriellen Netzwerkgeräten (Industrie-PCs und Gateways) für die Datenerfassung und die Übertragung in die Cloud.</li>
-          <li lang="en">Developed a proposed wired Ethernet/RJ45 communication structure for the plant, along with research on RS-232-to-Ethernet protocol conversion.</li>
-          <li lang="de">Entwurf einer kabelgebundenen Ethernet/RJ45-Kommunikationsstruktur für das Werk sowie Recherche zur Protokollumsetzung von RS-232 auf Ethernet.</li>
-          <li lang="en">Produced technical documentation and presented findings to the team.</li>
-          <li lang="de">Erstellung technischer Dokumentation und Präsentation der Ergebnisse im Team.</li>
-          <li lang="en">Also began exploring software development fundamentals (backend and frontend), alongside the automation and networking work.</li>
-          <li lang="de">Parallel zur Automatisierungs- und Netzwerkarbeit erste Schritte in den Grundlagen der Softwareentwicklung (Backend und Frontend).</li>
-        </ul>
-      </article>
+        <article class="empleo">
+          <div class="empleo-cabeza revela">
+            <h3><span lang="en">Industrial Networks Research Intern</span><span lang="de">Praktikant · Forschung zu industriellen Netzwerken</span></h3>
+            <p lang="en"><strong>Neoterra Lumina</strong> · Hermosillo, Sonora, Mexico · June 2026 – September 2026 (3 months)</p>
+            <p lang="de"><strong>Neoterra Lumina</strong> · Hermosillo, Sonora, Mexiko · Juni 2026 – September 2026 (3 Monate)</p>
+          </div>
+          <ul class="lista revela">
+            <li lang="en">Researched and gathered information on industrial networking devices (industrial computers and gateways) for data acquisition and upload to the cloud.</li>
+            <li lang="de">Recherche zu industriellen Netzwerkgeräten (Industrie-PCs und Gateways) für die Datenerfassung und die Übertragung in die Cloud.</li>
+            <li lang="en">Developed a proposed wired Ethernet/RJ45 communication structure for the plant, along with research on RS-232-to-Ethernet protocol conversion.</li>
+            <li lang="de">Entwurf einer kabelgebundenen Ethernet/RJ45-Kommunikationsstruktur für das Werk sowie Recherche zur Protokollumsetzung von RS-232 auf Ethernet.</li>
+            <li lang="en">Produced technical documentation and presented findings to the team.</li>
+            <li lang="de">Erstellung technischer Dokumentation und Präsentation der Ergebnisse im Team.</li>
+            <li lang="en">Also began exploring software development fundamentals (backend and frontend), alongside the automation and networking work.</li>
+            <li lang="de">Parallel zur Automatisierungs- und Netzwerkarbeit erste Schritte in den Grundlagen der Softwareentwicklung (Backend und Frontend).</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <!-- ============ EDUCACIÓN ============ -->
-    <section id="educacion">
-      <div class="seccion-cabeza">
-        <h2><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
-        <p class="seccion-sub"><span lang="en">Tec de Monterrey and Hochschule Zittau/Görlitz</span><span lang="de">Tec de Monterrey und Hochschule Zittau/Görlitz</span></p>
+    <section id="educacion" class="seccion seccion--aluminio">
+      <div class="marco">
+        <div class="seccion-cabeza revela">
+          <h2><span lang="en">Education</span><span lang="de">Ausbildung</span></h2>
+          <p class="seccion-sub"><span lang="en">Tec de Monterrey and Hochschule Zittau/Görlitz</span><span lang="de">Tec de Monterrey und Hochschule Zittau/Görlitz</span></p>
+        </div>
+
+        <article class="estudio revela">
+          <div class="estudio-logo">
+            <img loading="lazy" src="assets/img/TEC.png" alt="Tecnológico de Monterrey" width="277" height="327">
+          </div>
+          <div>
+            <h3>Tecnológico de Monterrey — <span lang="en">Monterrey, Mexico</span><span lang="de">Monterrey, Mexiko</span></h3>
+            <p lang="en">B.S. in Mechatronics Engineering · August 2023 – June 2028 (expected graduation)</p>
+            <p lang="de">Bachelor in Mechatronik · August 2023 – Juni 2028 (voraussichtlicher Abschluss)</p>
+            <p lang="en">GPA: 93.9 / 100 · Academic Merit Scholarship (40%)</p>
+            <p lang="de">Notendurchschnitt: 93,9 / 100 · Leistungsstipendium (40 %)</p>
+          </div>
+        </article>
+
+        <article class="estudio revela">
+          <div class="estudio-logo estudio-logo--ancho">
+            <img loading="lazy" src="assets/img/hszg.svg" alt="Hochschule Zittau/Görlitz" width="450" height="75">
+          </div>
+          <div>
+            <h3><span lang="en">DHIK program — Germany · 2026–2027 cycle</span><span lang="de">DHIK-Programm — Deutschland · Studienjahr 2026–2027</span></h3>
+            <p lang="en">Double-degree program in Electrical Engineering · September 2026 – August 2027</p>
+            <p lang="de">Doppelabschlussprogramm in Elektrotechnik · September 2026 – August 2027</p>
+            <p lang="en">
+              A one-year program: one semester of study at Hochschule Zittau/Görlitz
+              (winter semester 2026/2027, classes starting 5 October 2026) followed by
+              one semester of a professional internship in German industry.
+            </p>
+            <p lang="de">
+              Ein einjähriges Programm: ein Studiensemester an der Hochschule
+              Zittau/Görlitz (Wintersemester 2026/2027, Vorlesungsbeginn am
+              5. Oktober 2026), gefolgt von einem Praxissemester in der deutschen
+              Industrie.
+            </p>
+            <p lang="en">
+              <strong>Courses this semester:</strong> Mechatronics Project Work,
+              Artificial Neural Networks, Microcontrollers, Image Processing and
+              Introduction to Cobots, plus a German language course.
+            </p>
+            <p lang="de">
+              <strong>Lehrveranstaltungen in diesem Semester:</strong> Mechatronics
+              Project Work, Artificial Neural Networks, Microcontrollers, Image
+              Processing und Introduction to Cobots sowie ein Deutschkurs.
+            </p>
+          </div>
+        </article>
+
+        <h3 class="subtitulo revela"><span lang="en">Certifications</span><span lang="de">Zertifikate</span></h3>
+        <ul class="certificados revela">
+          <li>PLC Fundamentals — Udemy (2026)</li>
+          <li>e-Series Core Track — Universal Robots (2026)</li>
+          <li>Cobot Material Handling for the GoFa with OmniCore — ABB (2026)</li>
+          <li>MATLAB Onramp · Simulink Onramp · Control Design Onramp with Simulink — MathWorks (2026)</li>
+          <li lang="en">Basic Electronics and Linear Integrated Circuits — ITESM (2025)</li>
+          <li lang="de">Grundlagen der Elektronik und lineare integrierte Schaltungen — ITESM (2025)</li>
+          <li>Goethe-Zertifikat A2 (2026)</li>
+        </ul>
       </div>
-
-      <article class="edu-item">
-        <img loading="lazy" class="edu-logo" src="assets/img/TEC.png" alt="Tecnológico de Monterrey" width="277" height="327">
-        <div>
-          <h3>Tecnológico de Monterrey — <span lang="en">Monterrey, Mexico</span><span lang="de">Monterrey, Mexiko</span></h3>
-          <p lang="en">B.S. in Mechatronics Engineering · August 2023 – June 2028 (expected graduation)</p>
-          <p lang="de">Bachelor in Mechatronik · August 2023 – Juni 2028 (voraussichtlicher Abschluss)</p>
-          <p lang="en">GPA: 93.9 / 100 · Academic Merit Scholarship (40%)</p>
-          <p lang="de">Notendurchschnitt: 93,9 / 100 · Leistungsstipendium (40 %)</p>
-        </div>
-      </article>
-
-      <article class="edu-item edu-item--wide">
-        <img loading="lazy" class="edu-logo edu-logo--wide" src="assets/img/hszg.svg" alt="Hochschule Zittau/Görlitz" width="450" height="75">
-        <div>
-          <h3><span lang="en">DHIK program — Germany · 2026–2027 cycle</span><span lang="de">DHIK-Programm — Deutschland · Studienjahr 2026–2027</span></h3>
-          <p lang="en">Double-degree program in Electrical Engineering · September 2026 – August 2027</p>
-          <p lang="de">Doppelabschlussprogramm in Elektrotechnik · September 2026 – August 2027</p>
-          <p lang="en">
-            A one-year program: one semester of study at Hochschule Zittau/Görlitz
-            (winter semester 2026/2027, classes starting 5 October 2026) followed by
-            one semester of a professional internship in German industry.
-          </p>
-          <p lang="de">
-            Ein einjähriges Programm: ein Studiensemester an der Hochschule
-            Zittau/Görlitz (Wintersemester 2026/2027, Vorlesungsbeginn am
-            5. Oktober 2026), gefolgt von einem Praxissemester in der deutschen
-            Industrie.
-          </p>
-          <p lang="en">
-            <strong>Courses this semester:</strong> Mechatronics Project Work,
-            Artificial Neural Networks, Microcontrollers, Image Processing and
-            Introduction to Cobots, plus a German language course.
-          </p>
-          <p lang="de">
-            <strong>Lehrveranstaltungen in diesem Semester:</strong> Mechatronics
-            Project Work, Artificial Neural Networks, Microcontrollers, Image
-            Processing und Introduction to Cobots sowie ein Deutschkurs.
-          </p>
-        </div>
-      </article>
-
-      <h3><span lang="en">Certifications</span><span lang="de">Zertifikate</span></h3>
-      <ul>
-        <li>PLC Fundamentals — Udemy (2026)</li>
-        <li>e-Series Core Track — Universal Robots (2026)</li>
-        <li>Cobot Material Handling for the GoFa with OmniCore — ABB (2026)</li>
-        <li>MATLAB Onramp · Simulink Onramp · Control Design Onramp with Simulink — MathWorks (2026)</li>
-        <li lang="en">Basic Electronics and Linear Integrated Circuits — ITESM (2025)</li>
-        <li lang="de">Grundlagen der Elektronik und lineare integrierte Schaltungen — ITESM (2025)</li>
-        <li>Goethe-Zertifikat A2 (2026)</li>
-      </ul>
     </section>
 
     <!-- ============ CONTACTO ============ -->
-    <section id="contacto">
-      <div class="seccion-cabeza">
-        <h2><span lang="en">Contact</span><span lang="de">Kontakt</span></h2>
-        <p class="seccion-sub"><span lang="en">Open to internships in Germany · available from February 2027</span><span lang="de">Offen für Praktika in Deutschland · verfügbar ab Februar 2027</span></p>
+    <section id="contacto" class="seccion seccion--grafito">
+      <div class="marco">
+        <div class="seccion-cabeza revela">
+          <h2><span lang="en">Contact</span><span lang="de">Kontakt</span></h2>
+          <p class="seccion-sub"><span lang="en">Open to internships in Germany · available from February 2027</span><span lang="de">Offen für Praktika in Deutschland · verfügbar ab Februar 2027</span></p>
+        </div>
+        <ul class="contacto revela">
+          <li><span class="contacto-etiqueta"><span lang="en">Email</span><span lang="de">E-Mail</span></span> <a href="mailto:jaret.jrd@gmail.com">jaret.jrd@gmail.com</a></li>
+          <li><span class="contacto-etiqueta">LinkedIn</span> <a href="https://www.linkedin.com/in/jaretrubiodelgado">linkedin.com/in/jaretrubiodelgado</a></li>
+          <li><span class="contacto-etiqueta">GitHub</span> <a href="https://github.com/jaretjrd-source">github.com/jaretjrd-source</a></li>
+          <li><span class="contacto-etiqueta"><span lang="en">Résumé</span><span lang="de">Lebenslauf</span></span> <a href="assets/CV_Jaret_Rubio.pdf" target="_blank" rel="noopener"><span lang="en">View résumé (PDF)</span><span lang="de">Lebenslauf ansehen (Englisch, PDF)</span></a></li>
+        </ul>
       </div>
-      <ul>
-        <li><span lang="en">Email</span><span lang="de">E-Mail</span> <a href="mailto:jaret.jrd@gmail.com">jaret.jrd@gmail.com</a></li>
-        <li>LinkedIn <a href="https://www.linkedin.com/in/jaretrubiodelgado">linkedin.com/in/jaretrubiodelgado</a></li>
-        <li>GitHub <a href="https://github.com/jaretjrd-source">github.com/jaretjrd-source</a></li>
-        <li><span lang="en">Résumé</span><span lang="de">Lebenslauf</span> <a href="assets/CV_Jaret_Rubio.pdf" target="_blank" rel="noopener"><span lang="en">View résumé (PDF)</span><span lang="de">Lebenslauf ansehen (Englisch, PDF)</span></a></li>
-      </ul>
     </section>
 
   </main>
 
-  <footer>
-    <p>© <span id="year">2026</span> Jaret Rubio Delgado</p>
+  <footer class="pie">
+    <div class="marco">
+      <p>© <span id="year">2026</span> Jaret Rubio Delgado</p>
+    </div>
   </footer>
 
 </body>

@@ -8,27 +8,30 @@ Objetivo: tener una página publicada que muestre quién soy, mis proyectos (inc
 - **Idioma:** bilingüe **inglés / alemán**, **inglés por defecto** (el español se quitó en
   noviembre 2026: el sitio está pensado para buscar prácticas en Alemania). Cada texto visible
   está dos veces en `index.html` (`lang="en"` y `lang="de"`); el CSS muestra solo el idioma de
-  `<html lang>` y el botón "DE/EN" del header lo cambia (se guarda en el navegador).
+  `<html lang>` y los botones "EN | DE" del encabezado lo cambian (se guarda en el navegador).
   Los borradores de `contenido/` son históricos (español / inglés).
-- **Inicio con fondo técnico:** cuadrícula tipo plano + brillo suave + dibujo técnico propio
-  (`assets/img/fondo-tecnico.svg`: engranes, brazo robótico, cotas, circuito), tenue y borroso.
-  Secciones numeradas (01, 02…) y tarjetas de proyecto con sombra suave.
-- **Encabezados de sección:** cada sección abre con una franja negra de lado a lado
-  (cuadrícula + íconos rellenos tipo ícono de app de los temas/dispositivos de la sección, con
-  etiqueta), con "Section / Abschnitt 0X", título y subtítulo. Íconos en
-  `assets/img/banda-*.svg` (inglés) y `banda-*-de.svg` (alemán).
-- **Tarjetas:** proyectos numerados ("Proyecto 01…") con línea de acento; el proyecto del robot
-  delta usa una foto real del laboratorio (`assets/img/delta-robot.jpg`, recortada y sin metadatos/GPS).
-  Experiencia y educación en tarjetas, certificaciones en mosaico, contacto en recuadros y pie de
-  página en el mismo negro.
-- **Diseño móvil:** la página se adapta al teléfono (≤ 600 px): header compacto con el menú
-  en una línea deslizable, Educación con el logo arriba y Skills apiladas.
-- **Estilo visual:** "Minimal técnico" — tipografía Space Grotesk (antes Inter), fondo blanco, texto
-  casi negro y **dorado** como acento (blanco / negro / dorado desde noviembre 2026; antes azul):
-  `--oro` `#d4af37` para lo decorativo y `--accent` `#8a6a12` (dorado oscuro) para textos chicos
-  y enlaces, por contraste. Imagen para compartir: `assets/img/og-image.png`. Modo oscuro automático según el
-  sistema, sin botón. Ancho de página 920px; bloques de texto largos limitados
-  a ~60 caracteres para lectura cómoda.
+- **Diseño "Plano de precisión" (diciembre 2026):** fondo claro con mucho aire, secciones
+  alternas en gris aluminio y cierre (Contacto + pie) en grafito. Paleta: blanco `#ffffff`,
+  aluminio `#f2f3f4`, grafito `#202326` (texto), acero `#6b7177` (texto secundario) y
+  **oro satinado** `#b08d3c` solo donde significa algo: líneas de cota, enlaces, botón principal y
+  el estado "In progress" (`#86681f` para texto chico, `#e2c26b` sobre fotos y sobre grafito).
+  Sin modo oscuro (diseño claro a propósito).
+- **Tipografía:** Space Grotesk en todo (auto-alojada en `assets/fonts/`), títulos grandes y
+  apretados; el nombre del inicio siempre en dos líneas.
+- **Inicio:** a la izquierda nombre, resumen, áreas y botones; a la derecha la foto real del robot
+  delta con **llamadas de plano** (líneas doradas que señalan robot, gripper y banda). Las
+  posiciones de las llamadas están calculadas para el encuadre 4:5 de esa foto.
+- **Secciones:** título a la izquierda, subtítulo a la derecha y una **línea de cota** debajo.
+  Datos en tablas de líneas finas (habilidades, "At a glance", ficha de cada proyecto).
+  Proyectos: foto grande (fija al bajar) alternando izquierda/derecha.
+- **Movimiento:** una entrada al cargar (las llamadas se dibujan) y revelados suaves al hacer
+  scroll (`.revela` + IntersectionObserver en `js/main.js`). Todo se apaga con
+  `prefers-reduced-motion`; sin JavaScript todo se ve normal.
+- **Imágenes:** cada foto de proyecto tiene versión **WebP** (≈ la mitad de peso) con la JPG
+  como respaldo (`<picture>`). Fotos reales sin metadatos/GPS.
+- **Teléfono:** menú desplegable con botón "Menu", hero apilado, tablas en una columna.
+- **Diseño anterior** ("Minimal técnico" con franjas negras e íconos por sección): queda en el
+  historial de git (commit `fe97d43`).
 - **Juego Breakout:** repo propio en https://github.com/jaretjrd-source/breakout
   (código Python/Pygame). Compilado a WebAssembly con `pygbag`; la build web vive
   en `juego/` y la tarjeta del proyecto enlaza a "▶ Jugar en el navegador".
