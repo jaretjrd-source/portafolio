@@ -823,6 +823,98 @@ strong {
   object-fit: cover;
 }
 
+/* Robot delta: foto fija + video, dos paneles verticales del mismo tamaño */
+.proyecto-foto--doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  aspect-ratio: auto;
+  border-radius: 0;
+  overflow: visible;
+  background: none;
+}
+
+.proyecto-foto--doble > picture,
+.video-marco {
+  position: relative;
+  display: block;
+  aspect-ratio: 464 / 832;          /* proporción del video */
+  border-radius: var(--radio-foto);
+  overflow: hidden;
+  background: #e5e7e9;
+}
+
+.video-ciclo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #1d2023;
+}
+
+/* Botón para pausar / reanudar (todo lo que se mueve solo debe poder pausarse) */
+.video-boton {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  color: var(--grafito);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+
+.video-boton:hover {
+  background: var(--blanco);
+}
+
+.video-boton[hidden] {
+  display: none;
+}
+
+/* Ícono: dos barras (pausar) o triángulo (reproducir) */
+.video-boton::before {
+  content: "";
+}
+
+.video-boton[data-estado="reproduciendo"]::before {
+  width: 12px;
+  height: 14px;
+  background: linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px, currentColor 8px 12px);
+}
+
+.video-boton[data-estado="pausado"]::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border-left: 12px solid currentColor;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.video-boton[data-estado="pausado"] .t-pausar,
+.video-boton[data-estado="reproduciendo"] .t-reproducir {
+  display: none;
+}
+
+/* Texto solo para lectores de pantalla */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .proyecto-cuerpo > p.estado {
   margin: 0 0 14px;
   color: var(--oro-tinta);
@@ -1221,7 +1313,8 @@ strong {
   .acciones,
   .cotas,
   .punto,
-  .llamada {
+  .llamada,
+  .video-boton {
     display: none !important;
   }
 

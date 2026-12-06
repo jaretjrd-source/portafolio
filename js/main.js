@@ -23,6 +23,10 @@ function aplicarIdioma(lang) {
   botonesIdioma.forEach((b) => {
     b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
   });
+  // Descripciones que viven en atributos (p. ej. la del video)
+  document.querySelectorAll("[data-label-en]").forEach((el) => {
+    el.setAttribute("aria-label", lang === "de" ? el.dataset.labelDe : el.dataset.labelEn);
+  });
   try {
     localStorage.setItem("lang", lang);
   } catch (e) {
@@ -108,4 +112,47 @@ if ("IntersectionObserver" in window) {
   }
 } else {
   revelables.forEach((el) => el.classList.add("visible"));
+}
+
+// ---- 7. Video del robot delta ----
+// Sin JavaScript el video trae controles normales. Con JavaScript: se quitan los
+// controles, se reproduce solo cuando está en pantalla (y se pausa al salir, así
+// no gasta datos ni batería) y el botón redondo lo pausa o reanuda.
+// Con "reducir movimiento" no arranca solo: queda la imagen fija y el botón de play.
+const video = document.querySelector(".video-ciclo");
+const botonVideo = document.querySelector(".video-boton");
+
+if (video && botonVideo) {
+  let pausadoPorPersona = sinMovimiento;
+  video.removeAttribute("controls");
+  botonVideo.hidden = false;
+
+  const marcarEstado = () => {
+    botonVideo.dataset.estado = video.paused ? "pausado" : "reproduciendo";
+  };
+  video.addEventListener("play", marcarEstado);
+  video.addEventListener("pause", marcarEstado);
+
+  botonVideo.addEventListener("click", () => {
+    if (video.paused) {
+      pausadoPorPersona = false;
+      video.play().catch(() => {});
+    } else {
+      pausadoPorPersona = true;
+      video.pause();
+    }
+  });
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      ([entrada]) => {
+        if (entrada.isIntersecting && !pausadoPorPersona) {
+          video.play().catch(() => {});
+        } else if (!entrada.isIntersecting && !video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.3 }
+    ).observe(video);
+  }
 }

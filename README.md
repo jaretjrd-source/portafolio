@@ -29,6 +29,10 @@ Objetivo: tener una página publicada que muestre quién soy, mis proyectos (inc
   `prefers-reduced-motion`; sin JavaScript todo se ve normal.
 - **Imágenes:** cada foto de proyecto tiene versión **WebP** (≈ la mitad de peso) con la JPG
   como respaldo (`<picture>`). Fotos reales sin metadatos/GPS.
+- **Video del delta:** `assets/video/delta-ciclo.mp4` es un recorte de ~25 s (sin audio ni
+  metadatos, 2.2 MB) con su imagen fija `delta-ciclo.jpg`. Se reproduce solo cuando está en
+  pantalla, se pausa al salir y tiene botón de pausa; con `prefers-reduced-motion` no arranca
+  solo. El video original (`assets/Video_Delta.mp4`) está en `.gitignore` y no se sube.
 - **Teléfono:** menú desplegable con botón "Menu", hero apilado, tablas en una columna.
 - **Diseño anterior** ("Minimal técnico" con franjas negras e íconos por sección): queda en el
   historial de git (commit `fe97d43`).

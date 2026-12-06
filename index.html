@@ -260,11 +260,26 @@
         </div>
 
         <article class="proyecto" id="proyecto-delta">
-          <figure class="proyecto-foto revela">
+          <!-- Foto fija + video del ciclo automático (sin audio). El video solo se
+               descarga y reproduce cuando está en pantalla; ver main.js -->
+          <figure class="proyecto-foto proyecto-foto--doble revela">
             <picture>
               <source srcset="assets/img/delta-robot.webp" type="image/webp">
-              <img loading="lazy" src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" style="object-position: 45% 70%">
+              <img loading="lazy" src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" style="object-position: 37% 50%">
             </picture>
+            <div class="video-marco">
+              <video class="video-ciclo" muted loop playsinline preload="none" controls
+                     poster="assets/video/delta-ciclo.jpg" width="464" height="832"
+                     aria-label="Video: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
+                     data-label-en="Video: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
+                     data-label-de="Video: Der Deltaroboter greift eine Flasche vom laufenden Förderband und legt sie in den Behälter.">
+                <source src="assets/video/delta-ciclo.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="video-boton" data-estado="pausado" hidden>
+                <span class="oculto t-pausar"><span lang="en">Pause video</span><span lang="de">Video anhalten</span></span>
+                <span class="oculto t-reproducir"><span lang="en">Play video</span><span lang="de">Video abspielen</span></span>
+              </button>
+            </div>
           </figure>
           <div class="proyecto-cuerpo revela">
             <p class="estado"><span lang="en">In progress</span><span lang="de">Laufend</span></p>
