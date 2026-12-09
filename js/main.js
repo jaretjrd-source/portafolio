@@ -62,7 +62,7 @@ if (botonMenu) {
   });
 }
 
-// Una sola línea dorada que se desliza bajo el enlace de la sección visible.
+// Una pastilla de grafito que se desliza detrás del enlace de la sección visible.
 // En pantallas chicas el CSS la oculta (el menú es un panel).
 const menu = document.getElementById("menu");
 const indicador = document.createElement("span");
@@ -77,21 +77,44 @@ function moverIndicador() {
     indicador.style.opacity = "0";
     return;
   }
+  // Si estaba escondida, aparece en su lugar en vez de llegar deslizándose
+  const aparece = indicador.style.opacity !== "1";
+  indicador.classList.toggle("sin-transicion", aparece);
   const caja = menu.getBoundingClientRect();
   const enlace = activo.getBoundingClientRect();
-  indicador.style.transform = `translateX(${enlace.left - caja.left}px) scaleX(${enlace.width})`;
+  indicador.style.width = `${enlace.width}px`;
+  indicador.style.height = `${enlace.height}px`;
+  indicador.style.transform = `translate(${enlace.left - caja.left}px, ${enlace.top - caja.top}px)`;
   indicador.style.opacity = "1";
+  if (aparece) {
+    indicador.getBoundingClientRect();
+    indicador.classList.remove("sin-transicion");
+  }
 }
 
 window.addEventListener("resize", moverIndicador);
 document.fonts?.ready.then(moverIndicador);
 
-// Línea fina bajo el encabezado cuando ya bajaste
+// Línea fina bajo el encabezado cuando ya bajaste, y la línea dorada de avance
 function revisarScroll() {
   cabecera.classList.toggle("con-linea", window.scrollY > 8);
+  const recorrido = document.documentElement.scrollHeight - window.innerHeight;
+  const avance = recorrido > 0 ? Math.min(1, window.scrollY / recorrido) : 0;
+  cabecera.style.setProperty("--avance", avance.toFixed(4));
 }
 revisarScroll();
 window.addEventListener("scroll", revisarScroll, { passive: true });
+window.addEventListener("resize", revisarScroll);
+
+// Numera las filas de tablas y listas para que sus líneas se tracen una tras otra.
+// La versión en alemán de una fila lleva el mismo número que la inglesa.
+document.querySelectorAll(".tabla, .lista, .certificados, .contacto, .datos").forEach((lista) => {
+  let i = -1;
+  [...lista.children].forEach((fila) => {
+    if (fila.getAttribute("lang") !== "de") i++;
+    fila.style.setProperty("--i", i);
+  });
+});
 
 // Observadores (si el navegador los soporta)
 const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

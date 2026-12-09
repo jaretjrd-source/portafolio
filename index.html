@@ -272,30 +272,33 @@
         </div>
 
         <article class="proyecto" id="proyecto-delta">
-          <!-- Dos videos del ciclo automático (sin audio): vista desde arriba y de
-               frente. Solo se descargan y reproducen cuando están en pantalla; ver main.js -->
-          <figure class="proyecto-foto proyecto-foto--doble revela" style="--columnas: 4fr 3fr">
-            <div class="video-marco medible" style="--proporcion: 540 / 720">
+          <!-- Dos videos del ciclo automático (sin audio), uno encima del otro: vista
+               desde arriba, y la pantalla de visión seguida de la vista de frente.
+               Solo se descargan y reproducen cuando están en pantalla; ver main.js -->
+          <figure class="proyecto-foto proyecto-foto--pila revela">
+            <div class="video-marco medible" style="--proporcion: 16 / 9">
               <video class="video-ciclo" muted loop playsinline preload="none" controls
-                     poster="assets/video/delta-arriba.jpg" width="540" height="720"
+                     poster="assets/video/delta-arriba.jpg" width="960" height="540"
                      aria-label="Video, view from above: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
                      data-label-en="Video, view from above: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
                      data-label-de="Video, Ansicht von oben: Der Deltaroboter greift eine Flasche vom laufenden Förderband und legt sie in den Behälter.">
                 <source src="assets/video/delta-arriba.mp4" type="video/mp4">
               </video>
+              <span class="video-etiqueta" aria-hidden="true"><span lang="en">View from above</span><span lang="de">Ansicht von oben</span></span>
               <button type="button" class="boton-pausa" data-estado="pausado" hidden>
                 <span class="oculto t-pausar"><span lang="en">Pause video</span><span lang="de">Video anhalten</span></span>
                 <span class="oculto t-reproducir"><span lang="en">Play video</span><span lang="de">Video abspielen</span></span>
               </button>
             </div>
-            <div class="video-marco medible" style="--proporcion: 540 / 960">
+            <div class="video-marco medible" style="--proporcion: 4 / 5">
               <video class="video-ciclo" muted loop playsinline preload="none" controls
-                     poster="assets/video/delta-frente.jpg" width="540" height="960"
-                     aria-label="Video, front view: the soft gripper lifts the bottle off the belt and releases it over the bin."
-                     data-label-en="Video, front view: the soft gripper lifts the bottle off the belt and releases it over the bin."
-                     data-label-de="Video, Vorderansicht: Der Soft-Greifer hebt die Flasche vom Band und lässt sie über dem Behälter los.">
+                     poster="assets/video/delta-frente.jpg" width="576" height="720"
+                     aria-label="Video: on the screen, the camera image marks the bottle in the trigger zone with its grasp point; then, from the front, the soft gripper lifts the bottle off the belt and releases it over the bin."
+                     data-label-en="Video: on the screen, the camera image marks the bottle in the trigger zone with its grasp point; then, from the front, the soft gripper lifts the bottle off the belt and releases it over the bin."
+                     data-label-de="Video: Auf dem Bildschirm markiert das Kamerabild die Flasche in der Auslösezone mit ihrem Greifpunkt; danach, von vorne, hebt der Soft-Greifer die Flasche vom Band und lässt sie über dem Behälter los.">
                 <source src="assets/video/delta-frente.mp4" type="video/mp4">
               </video>
+              <span class="video-etiqueta" aria-hidden="true"><span lang="en">Camera image, then front view</span><span lang="de">Kamerabild, dann Vorderansicht</span></span>
               <button type="button" class="boton-pausa" data-estado="pausado" hidden>
                 <span class="oculto t-pausar"><span lang="en">Pause video</span><span lang="de">Video anhalten</span></span>
                 <span class="oculto t-reproducir"><span lang="en">Play video</span><span lang="de">Video abspielen</span></span>

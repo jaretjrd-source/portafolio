@@ -26,23 +26,33 @@ Objetivo: tener una página publicada que muestre quién soy, mis proyectos (inc
   esquinas al centro, como el igus drylin), así que el movimiento es el de un delta real. Las
   medidas son aproximadas, solo para que el dibujo se vea proporcionado. Sin JavaScript se ve
   la foto `assets/img/delta-robot.jpg`.
-- **Secciones:** título a la izquierda, subtítulo a la derecha y una **línea de cota** debajo.
-  Datos en tablas de líneas finas (habilidades, "At a glance", ficha de cada proyecto).
-  Proyectos: foto grande (fija al bajar) alternando izquierda/derecha.
-- **Movimiento:** una entrada al cargar y revelados suaves al hacer scroll (`.revela` +
-  IntersectionObserver en `js/main.js`). Detalles chicos: la luz de "In progress" parpadea unas
-  veces, el subrayado del menú se desliza a la sección activa y al pasar el mouse por una foto
-  o un video de proyecto aparecen líneas de cota. Los dibujos animados solo corren en pantalla
-  y tienen botón de pausa. Con `prefers-reduced-motion` todo queda quieto (los dibujos se ven
-  como imagen fija); sin JavaScript todo se ve normal.
+- **Secciones como hojas de plano:** cada sección empieza con una línea de lado a lado y dos
+  marcas de registro (+) en los bordes del contenido; las secciones grises llevan puntos de
+  papel de dibujo. La cabeza de cada sección tiene una regla gruesa arriba, título a la
+  izquierda, subtítulo a la derecha y una **línea de cota** debajo. Las subáreas (Skills,
+  Certifications) empiezan con una regla de grafito y los proyectos se separan con una línea
+  de corte con marcas (+). Datos en tablas de líneas finas.
+- **Menú:** la sección visible se marca con una pastilla de grafito que se desliza de un
+  enlace a otro (en teléfono, fondo gris con barra dorada) y una línea dorada bajo el
+  encabezado muestra cuánto falta de la página.
+- **Movimiento:** una entrada al cargar y revelados al hacer scroll (`.revela` +
+  IntersectionObserver en `js/main.js`). Las cabezas de sección se dibujan como en un plóter
+  (regla, título de izquierda a derecha y cota), las marcas (+) giran a su lugar y las líneas
+  de tablas y listas se trazan una tras otra. Detalles chicos: la luz de "In progress"
+  parpadea unas veces y al pasar el mouse por una foto o un video de proyecto aparecen líneas
+  de cota. Los dibujos animados solo corren en pantalla y tienen botón de pausa. Con
+  `prefers-reduced-motion` todo queda quieto (los dibujos se ven como imagen fija); sin
+  JavaScript todo se ve normal.
 - **Imágenes:** cada foto de proyecto tiene versión **WebP** (≈ la mitad de peso) con la JPG
   como respaldo (`<picture>`). Fotos reales sin metadatos/GPS.
-- **Videos del delta:** dos recortes en `assets/video/`, sin audio ni metadatos:
-  `delta-arriba.mp4` (vista de arriba, 31 s, 1.6 MB) y `delta-frente.mp4` (vista de frente,
-  24 s, 1.6 MB), cada uno con su imagen fija `.jpg`. Del video de frente se quitaron los
-  primeros 10 s porque se ve la pantalla de la computadora. Se reproducen solo cuando están en
-  pantalla, se pausan al salir y tienen botón de pausa; con `prefers-reduced-motion` no
-  arrancan solos. Los videos originales del teléfono (`assets/*.mp4`) están en `.gitignore`.
+- **Videos del delta:** dos videos en `assets/video/`, uno encima del otro, sin audio ni
+  metadatos: `delta-arriba.mp4` (vista de arriba, 16:9, 31 s, 1.9 MB) y `delta-frente.mp4`
+  (4:5, 34 s, 1.9 MB), que empieza con la pantalla de visión (el bote detectado en la zona de
+  disparo) y luego muestra el robot de frente. Se revisó que en la pantalla no se lea nada
+  privado (solo la ventana de visión y pedazos de la terminal). Cada uno tiene su imagen fija
+  `.jpg`. Se reproducen solo cuando están en pantalla, se pausan al salir y tienen botón de
+  pausa; con `prefers-reduced-motion` no arrancan solos. Los videos originales del teléfono
+  (`assets/*.mp4`) están en `.gitignore`.
 - **Carrito (Dahlin):** junto a la foto hay una animación de la vista de arriba con la gráfica
   de RPM de los dos motores. Cada motor es de primer orden con tiempo muerto y tiene su
   regulador de Dahlin (T = 50 ms); al pasar por arena, o con un clic, una rueda se frena y su
