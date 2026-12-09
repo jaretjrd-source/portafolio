@@ -1114,6 +1114,468 @@
     }
   }
 
+  // ------------------------------------------------------------------
+  // Red industrial: del gabinete a la nube y a la página web
+  // ------------------------------------------------------------------
+  // Dibujo genérico, no el sistema de una empresa. Paquetes de datos salen de un
+  // PLC, un PC industrial y un gateway (que recibe datos seriales RS-232 y los
+  // convierte a Ethernet), pasan por el switch, suben a la nube y la página los
+  // grafica. Todo se dibuja en un espacio de 400 × 300 unidades que se escala.
+  function iniciarRed() {
+    const panel = document.querySelector(".red");
+    const canvas = panel?.querySelector(".red-lienzo");
+    if (!canvas) return;
+    const boton = panel.querySelector(".boton-pausa");
+    const W = 400;
+
+    const TEXTOS = {
+      en: { gabinete: "Control cabinet", nube: "Cloud backend", datos: "Live data", pasarela: "Gateway" },
+      de: { gabinete: "Schaltschrank", nube: "Cloud-Backend", datos: "Live-Daten", pasarela: "Gateway" },
+    };
+    const texto = (clave) => (TEXTOS[document.documentElement.lang] || TEXTOS.en)[clave];
+
+    // Rutas de los paquetes. Por dentro de los ductos no se ven los cables, pero
+    // los paquetes sí, para seguir el camino completo.
+    const SUBIDA = [[118, 104], [118, 128], [136, 128], [136, 230], [214, 230], [244, 230], [244, 146], [244, 132]];
+    const RUTAS = {
+      plc: { puntos: [[47, 112], [47, 128], [94, 128], [94, 104], ...SUBIDA] },
+      ipc: { puntos: [[80, 144], [80, 128], [110, 128], [110, 104], ...SUBIDA] },
+      // Entra por abajo como dato serial y desde el gateway sigue como Ethernet
+      gw: { puntos: [[26, 300], [26, 200], [46, 200], [46, 184], [46, 152], [46, 128], [102, 128], [102, 104], ...SUBIDA], cambio: 4 },
+    };
+    for (const ruta of Object.values(RUTAS)) {
+      ruta.largos = [0];
+      for (let i = 1; i < ruta.puntos.length; i++) {
+        const [a, b] = [ruta.puntos[i - 1], ruta.puntos[i]];
+        ruta.largos.push(ruta.largos[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1]));
+      }
+      ruta.total = ruta.largos[ruta.largos.length - 1];
+    }
+
+    function enRuta(ruta, d) {
+      let i = 1;
+      while (i < ruta.largos.length - 1 && ruta.largos[i] < d) i++;
+      const [a, b] = [ruta.puntos[i - 1], ruta.puntos[i]];
+      const u = (d - ruta.largos[i - 1]) / (ruta.largos[i] - ruta.largos[i - 1] || 1);
+      return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, tramo: i - 1 };
+    }
+
+    // Estado
+    let paquetes = [];
+    let proximo = 0;
+    const puertos = [0, 0, 0, 0];      // luz de cada puerto del switch
+    let luzServidor = 0;
+    let luzBase = 0;
+    let luzPasarela = 0;
+    let reloj = 0;
+    const filas = [
+      { id: "plc", nombre: "PLC", nivel: 0.6, objetivo: 0.6, luz: 0 },
+      { id: "ipc", nombre: "IPC", nivel: 0.4, objetivo: 0.4, luz: 0 },
+      { id: "gw", nombre: null, nivel: 0.75, objetivo: 0.75, luz: 0 },
+    ];
+    const valores = [];
+    for (let i = 0, v = 0.5; i < 26; i++) {
+      v = limitar(v + (Math.random() - 0.5) * 0.22 + (0.55 - v) * 0.12, 0.12, 0.9);
+      valores.push(v);
+    }
+    let corrimiento = 0;                // la gráfica se recorre un paso cuando llega un dato
+
+    function llega(fuente) {
+      const ultimo = valores[valores.length - 1];
+      valores.push(limitar(ultimo + (Math.random() - 0.5) * 0.24 + (0.55 - ultimo) * 0.12, 0.12, 0.9));
+      valores.shift();
+      corrimiento = 1;
+      const fila = filas.find((f) => f.id === fuente);
+      fila.objetivo = 0.25 + Math.random() * 0.7;
+      fila.luz = 1;
+    }
+
+    function actualizar(dt) {
+      reloj += dt;
+      if (reloj >= proximo && paquetes.length < 14) {
+        const r = Math.random();
+        const fuente = r < 0.4 ? "gw" : r < 0.72 ? "plc" : "ipc";
+        paquetes.push({ fuente, d: 0 });
+        proximo = reloj + 0.45 + Math.random() * 0.35;
+      }
+
+      for (const p of paquetes) {
+        p.d += 115 * dt;
+        const { x, y } = enRuta(RUTAS[p.fuente], p.d);
+        if (y > 99 && y < 109 && x > 88 && x < 126) puertos[limitar(Math.round((x - 94) / 8), 0, 3)] = 1;
+        if (x > 214 && x < 274 && y > 188 && y < 248) luzServidor = 1;
+        if (p.fuente === "gw" && y > 146 && y < 190 && x < 60) luzPasarela = 1;
+      }
+      paquetes = paquetes.filter((p) => {
+        if (p.d < RUTAS[p.fuente].total) return true;
+        llega(p.fuente);
+        luzBase = 1;
+        return false;
+      });
+
+      const apagar = Math.exp(-dt / 0.18);
+      for (let i = 0; i < 4; i++) puertos[i] *= apagar;
+      luzServidor *= apagar;
+      luzBase *= Math.exp(-dt / 0.3);
+      luzPasarela *= apagar;
+      corrimiento *= Math.exp(-dt / 0.12);
+      for (const f of filas) {
+        f.nivel += (f.objetivo - f.nivel) * (1 - Math.exp(-dt / 0.25));
+        f.luz *= Math.exp(-dt / 0.35);
+      }
+    }
+
+    // Ayudas de dibujo en unidades del dibujo
+    const ctx = prepararLienzo(canvas, () => dibujar());
+
+    function caja(x, y, w, h, relleno, borde, grosor = 1) {
+      ctx.fillStyle = relleno;
+      ctx.fillRect(x, y, w, h);
+      if (borde) {
+        ctx.strokeStyle = borde;
+        ctx.lineWidth = grosor;
+        ctx.strokeRect(x, y, w, h);
+      }
+    }
+
+    function trazo(puntos, color = COLOR.grafito, grosor = 1.1) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = grosor;
+      ctx.beginPath();
+      puntos.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.stroke();
+    }
+
+    const luz = (encendida) => (encendida > 0.05 ? `rgba(176, 141, 60, ${0.35 + 0.65 * encendida})` : COLOR.lineaFuerte);
+
+    function letra(tam, peso = 500) {
+      ctx.font = `${peso} ${tam}px ${FUENTE}`;
+    }
+
+    // Ducto ranurado (canaleta) horizontal o vertical
+    function ducto(x, y, w, h) {
+      caja(x, y, w, h, "#e3e6e9", COLOR.acero, 0.5);
+      ctx.strokeStyle = COLOR.acero;
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      if (w > h) {
+        for (let i = x + 4; i < x + w - 1; i += 5) {
+          ctx.moveTo(i, y); ctx.lineTo(i, y + 2.5);
+          ctx.moveTo(i, y + h); ctx.lineTo(i, y + h - 2.5);
+        }
+      } else {
+        for (let j = y + 4; j < y + h - 1; j += 5) {
+          ctx.moveTo(x, j); ctx.lineTo(x + 2.5, j);
+          ctx.moveTo(x + w, j); ctx.lineTo(x + w - 2.5, j);
+        }
+      }
+      ctx.stroke();
+    }
+
+    function dibujarGabinete() {
+      // Gabinete con la puerta abierta: marco, bisagras, manija y placa de montaje
+      caja(9, 56, 3, 14, COLOR.grafito);
+      caja(9, 240, 3, 14, COLOR.grafito);
+      caja(150, 140, 3, 22, COLOR.grafito);
+      caja(12, 36, 138, 240, COLOR.blanco, COLOR.grafito, 1.6);
+      caja(18, 42, 126, 228, "#eceef0", COLOR.linea, 0.8);
+
+      // Rieles DIN
+      for (const y of [92, 163, 229]) caja(30, y, 102, 5, "#c9ced3", COLOR.acero, 0.4);
+
+      // Cables visibles (los que salen de los módulos hacia los ductos)
+      for (const x of [94, 102, 110, 118]) trazo([[x, 107], [x, 122]]);
+      trazo([[47, 116], [47, 122]]);
+      trazo([[46, 148], [46, 134]]);
+      trazo([[80, 144], [80, 134]]);
+      trazo([[46, 184], [46, 194]]);
+
+      // Canaletas alrededor y entre rieles
+      ducto(22, 46, 118, 12);
+      ducto(22, 58, 8, 206);
+      ducto(132, 58, 8, 206);
+      ducto(30, 122, 102, 12);
+      ducto(30, 194, 102, 12);
+
+      // Riel 1: PLC, tres módulos de E/S y el switch industrial
+      caja(34, 70, 26, 46, COLOR.grafito);
+      caja(38, 75, 8, 5, "#3a3f44");
+      ctx.fillStyle = `rgba(176, 141, 60, ${0.75 + 0.25 * Math.sin(reloj * 3)})`;
+      ctx.fillRect(50, 76, 3, 3);
+      caja(44, 108, 6, 5, "#5b6167");
+      for (let m = 0; m < 3; m++) {
+        const x = 63 + m * 8;
+        caja(x, 72, 6, 42, COLOR.blanco, COLOR.acero, 0.6);
+        for (let l = 0; l < 4; l++) {
+          const encendida = Math.sin(reloj * (1.3 + m * 0.7) + l * 2.1 + m) > 0.35;
+          ctx.fillStyle = encendida ? COLOR.oro : COLOR.linea;
+          ctx.fillRect(x + 2, 77 + l * 5, 2, 2);
+        }
+        for (let l = 0; l < 3; l++) {
+          ctx.fillStyle = COLOR.lineaFuerte;
+          ctx.fillRect(x + 2, 100 + l * 4, 2, 2);
+        }
+      }
+      caja(88, 72, 38, 42, COLOR.blanco, COLOR.grafito, 1);
+      caja(88, 72, 38, 6, COLOR.grafito);
+      for (let i = 0; i < 4; i++) {
+        const x = 91 + i * 8;
+        ctx.fillStyle = luz(puertos[i]);
+        ctx.fillRect(x + 1, 88, 4, 3);
+        caja(x, 98, 6, 7, "#33383d");
+        caja(x + 2, 104, 2, 1.5, COLOR.blanco);
+      }
+
+      // Riel 2: gateway (RS-232 → Ethernet), PC industrial, fuente de 24 V e interruptor
+      caja(34, 144, 24, 44, COLOR.blanco, COLOR.grafito, 1);
+      caja(43, 147, 6, 6, "#33383d");
+      ctx.fillStyle = "#33383d";
+      ctx.beginPath();
+      ctx.moveTo(40, 176); ctx.lineTo(52, 176); ctx.lineTo(50.5, 182); ctx.lineTo(41.5, 182);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = luz(luzPasarela);
+      ctx.fillRect(38, 160, 3, 3);
+      ctx.fillStyle = COLOR.lineaFuerte;
+      ctx.fillRect(38, 166, 3, 3);
+
+      caja(62, 144, 36, 44, "#d9dcdf", COLOR.grafito, 1);
+      ctx.strokeStyle = COLOR.acero;
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      for (let x = 66; x < 96; x += 3) {
+        ctx.moveTo(x, 152); ctx.lineTo(x, 182);
+      }
+      ctx.stroke();
+      caja(77, 144, 6, 4, "#33383d");
+
+      caja(102, 144, 18, 44, COLOR.blanco, COLOR.acero, 0.8);
+      letra(5.5, 600);
+      ctx.fillStyle = COLOR.acero;
+      ctx.fillText("24V", 104.5, 168);
+      ctx.fillStyle = COLOR.oro;
+      ctx.fillRect(109, 150, 3, 3);
+      caja(122, 146, 7, 40, COLOR.blanco, COLOR.acero, 0.8);
+      caja(123.5, 160, 4, 8, COLOR.grafito);
+
+      // Riel 3: clemas
+      for (let x = 32, i = 0; x < 130; x += 4, i++) {
+        caja(x, 216, 4, 30, i % 7 === 6 ? "#e2c26b" : i % 2 ? "#e2e5e8" : "#d3d7db", COLOR.acero, 0.3);
+      }
+
+      // Prensaestopas abajo y cable serial que viene de la máquina
+      for (const x of [26, 64, 100]) caja(x - 4, 276, 8, 4, COLOR.acero);
+      trazo([[26, 276], [26, 300]], COLOR.grafito, 1.3);
+      letra(9);
+      ctx.fillStyle = COLOR.acero;
+      ctx.fillText("RS-232", 32, 294);
+
+      letra(11, 600);
+      ctx.fillStyle = COLOR.grafito;
+      ctx.fillText(texto("gabinete"), 12, 28);
+    }
+
+    function dibujarNube() {
+      // Cable Ethernet del switch a la nube (sale por el costado del gabinete)
+      trazo([[140, 230], [214, 230]], COLOR.grafito, 1.4);
+      letra(9);
+      ctx.fillStyle = COLOR.acero;
+      ctx.fillText("Ethernet", 154, 225);
+
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = COLOR.acero;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(194, 162, 194, 126, 10);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      letra(10, 600);
+      ctx.fillStyle = COLOR.grafito;
+      ctx.fillText(texto("nube"), 282, 180);
+
+      // Servidor con la API: tres unidades de rack
+      for (let u = 0; u < 3; u++) {
+        const y = 190 + u * 20;
+        caja(214, y, 60, 16, COLOR.blanco, COLOR.grafito, 1);
+        ctx.strokeStyle = COLOR.lineaFuerte;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        for (let x = 240; x < 262; x += 3) {
+          ctx.moveTo(x, y + 4); ctx.lineTo(x, y + 12);
+        }
+        ctx.stroke();
+        ctx.fillStyle = luz(u === 0 ? luzServidor : u === 1 ? luzServidor * 0.6 : 0.4);
+        ctx.fillRect(266, y + 6, 4, 4);
+      }
+      letra(8, 600);
+      ctx.fillStyle = COLOR.grafito;
+      ctx.fillText("API", 219, 201);
+
+      // Base de datos
+      trazo([[274, 218], [302, 218]], COLOR.grafito, 1);
+      const [cx, rx, ry, arriba, abajo] = [324, 22, 6, 200, 244];
+      ctx.fillStyle = COLOR.blanco;
+      ctx.strokeStyle = COLOR.grafito;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(cx, abajo, rx, ry, 0, 0, Math.PI);
+      ctx.lineTo(cx - rx, arriba);
+      ctx.ellipse(cx, arriba, rx, ry, 0, Math.PI, 0, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(cx, arriba, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = luzBase > 0.05 ? `rgba(226, 194, 107, ${luzBase})` : COLOR.blanco;
+      ctx.fill();
+      ctx.stroke();
+      for (const y of [215, 229]) {
+        ctx.beginPath();
+        ctx.ellipse(cx, y, rx, ry, 0, 0, Math.PI);
+        ctx.stroke();
+      }
+      letra(8, 600);
+      ctx.fillStyle = COLOR.grafito;
+      ctx.fillText("DB", cx - 6, 240);
+
+      // Enlace de la nube a la página
+      trazo([[244, 190], [244, 146]], COLOR.grafito, 1.2);
+    }
+
+    function dibujarNavegador() {
+      ctx.fillStyle = COLOR.blanco;
+      ctx.strokeStyle = COLOR.grafito;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.roundRect(182, 12, 208, 134, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(182, 12, 208, 134, 6);
+      ctx.clip();
+      caja(182, 12, 208, 16, "#eceef0");
+      ctx.restore();
+      trazo([[182, 28], [390, 28]], COLOR.linea, 1);
+      for (const x of [191, 199, 207]) {
+        ctx.fillStyle = COLOR.lineaFuerte;
+        ctx.beginPath();
+        ctx.arc(x, 20, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = COLOR.blanco;
+      ctx.beginPath();
+      ctx.roundRect(220, 15.5, 150, 9, 4.5);
+      ctx.fill();
+      letra(7);
+      ctx.fillStyle = COLOR.acero;
+      ctx.fillText("/dashboard", 226, 22.5);
+
+      // Gráfica de los datos que van llegando
+      const [x0, x1, y0, y1] = [194, 296, 48, 134];
+      letra(9, 600);
+      ctx.fillStyle = COLOR.grafito;
+      ctx.fillText(texto("datos"), x0, 41);
+      ctx.setLineDash([2, 3]);
+      for (const f of [0.25, 0.5, 0.75]) trazo([[x0, y0 + (y1 - y0) * f], [x1, y0 + (y1 - y0) * f]], COLOR.linea, 0.8);
+      ctx.setLineDash([]);
+      trazo([[x0, y0], [x0, y1], [x1, y1]], COLOR.lineaFuerte, 1);
+
+      const paso = (x1 - x0) / (valores.length - 2);
+      const px = (i) => x0 + (i - 1 + corrimiento) * paso;
+      const py = (v) => y1 - v * (y1 - y0);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0 - 4, x1 - x0, y1 - y0 + 4);
+      ctx.clip();
+      ctx.beginPath();
+      valores.forEach((v, i) => (i ? ctx.lineTo(px(i), py(v)) : ctx.moveTo(px(i), py(v))));
+      ctx.lineTo(px(valores.length - 1), y1);
+      ctx.lineTo(px(0), y1);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(176, 141, 60, .12)";
+      ctx.fill();
+      ctx.beginPath();
+      valores.forEach((v, i) => (i ? ctx.lineTo(px(i), py(v)) : ctx.moveTo(px(i), py(v))));
+      ctx.strokeStyle = COLOR.oro;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+      const ultimo = valores[valores.length - 1];
+      ctx.beginPath();
+      ctx.arc(px(valores.length - 1), py(ultimo), 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = COLOR.oro;
+      ctx.fill();
+
+      // Equipos: nombre, luz de dato recibido y nivel
+      filas.forEach((f, i) => {
+        const y = 50 + i * 30;
+        ctx.fillStyle = luz(f.luz);
+        ctx.beginPath();
+        ctx.arc(310, y - 3, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        letra(9, 500);
+        ctx.fillStyle = COLOR.grafito;
+        ctx.fillText(f.nombre || texto("pasarela"), 316, y);
+        caja(308, y + 6, 72, 4, COLOR.linea);
+        caja(308, y + 6, 72 * f.nivel, 4, COLOR.grafito);
+      });
+    }
+
+    function dibujarPaquetes() {
+      for (const p of paquetes) {
+        const ruta = RUTAS[p.fuente];
+        const { x, y, tramo } = enRuta(ruta, p.d);
+        const serial = ruta.cambio !== undefined && tramo < ruta.cambio;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = COLOR.blanco;
+        if (serial) {
+          // Dato serial: punto redondo; después del gateway, trama Ethernet cuadrada
+          ctx.beginPath();
+          ctx.arc(x, y, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = COLOR.oroTinta;
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = COLOR.oro;
+          ctx.fillRect(x - 2.5, y - 2.5, 5, 5);
+          ctx.strokeRect(x - 2.5, y - 2.5, 5, 5);
+        }
+      }
+    }
+
+    function dibujar() {
+      const ancho = canvas.clientWidth;
+      const alto = canvas.clientHeight;
+      if (!ancho) return;
+      ctx.clearRect(0, 0, ancho, alto);
+      ctx.save();
+      const k = ancho / W;
+      ctx.scale(k, k);
+      dibujarGabinete();
+      dibujarNube();
+      dibujarNavegador();
+      dibujarPaquetes();
+      ctx.restore();
+    }
+
+    // Cambiar de idioma o terminar de cargar la fuente vuelve a dibujar los textos
+    new MutationObserver(dibujar).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    document.fonts?.ready.then(dibujar);
+
+    if (sinMovimiento) {
+      // Imagen fija: unos segundos simulados para que haya paquetes en camino
+      for (let i = 0; i < 200; i++) actualizar(1 / 30);
+      dibujar();
+    } else {
+      crearBucle(panel, boton, (dt) => {
+        actualizar(dt);
+        dibujar();
+      });
+    }
+  }
+
   iniciarDelta();
   iniciarCarrito();
+  iniciarRed();
 })();

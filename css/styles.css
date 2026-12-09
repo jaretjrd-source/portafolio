@@ -1399,6 +1399,38 @@ html:not(.js) .carrito {
   color: var(--grafito);
 }
 
+/* Dibujo animado de la red: gabinete → nube → página web (animaciones.js) */
+.red-figura {
+  margin: 32px 0 0;
+}
+
+.red {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radio-foto);
+  overflow: hidden;
+  background: var(--papel), var(--aluminio);
+  box-shadow: inset 0 0 0 1px var(--linea);
+}
+
+.red-lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.red-figura figcaption {
+  margin-top: 10px;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--acero);
+}
+
+/* Sin JavaScript el lienzo quedaría vacío */
+html:not(.js) .red-figura {
+  display: none;
+}
+
 /* Lista con marcas de cota en lugar de viñetas */
 .lista {
   margin: 0;

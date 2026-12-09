@@ -65,6 +65,11 @@ Objetivo: tener una página publicada que muestre quién soy, mis proyectos (inc
   en `juego/` y la tarjeta del proyecto enlaza a "▶ Jugar en el navegador".
 - **Práctica en Neoterra Lumina:** solo versión genérica (puesto, fechas, área).
   Sin métricas, arquitectura ni detalles internos, por confidencialidad del contrato.
+  El dibujo animado de Experiencia (gabinete con PLC, PC industrial, gateway RS-232 →
+  Ethernet y switch; nube con API y base de datos; página web con gráfica en vivo) es una
+  **ilustración genérica** de esos temas, no el sistema de la empresa, y así lo dice su pie.
+- **Certificados:** la lista se llama "Selected certificates" / "Ausgewählte Zertifikate"
+  porque no están todos.
 - **Datos personales:** contratos, constancias e identificaciones NO se suben al repo
   (bloqueados en `.gitignore`). Contacto público: solo correo, LinkedIn y GitHub.
 - **CV público:** `assets/CV_Jaret_Rubio.pdf` (versión en inglés, solo correo y LinkedIn;
