@@ -206,6 +206,29 @@ strong {
   transform: scaleX(1);
 }
 
+/* Con JavaScript, una sola línea dorada se desliza hasta la sección visible
+   (main.js le da posición y ancho) */
+.menu.con-indicador {
+  position: relative;
+}
+
+.menu.con-indicador a::after {
+  display: none;
+}
+
+.menu-indicador {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1.5px;
+  background: var(--oro);
+  transform-origin: left;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .5s var(--suave), opacity .3s ease;
+}
+
 /* Selector de idioma EN | DE */
 .idioma {
   display: inline-flex;
@@ -339,7 +362,8 @@ strong {
     border-bottom: 1px solid var(--linea);
   }
 
-  .js .menu a::after {
+  .js .menu a::after,
+  .menu-indicador {
     display: none;
   }
 }
@@ -451,7 +475,7 @@ strong {
   margin: 0;
 }
 
-/* Foto con llamadas de plano */
+/* Celda del robot delta dibujada en canvas, con llamadas de plano */
 .hero-foto {
   margin: 0;
 }
@@ -464,45 +488,30 @@ strong {
   background: var(--aluminio);
 }
 
-.hero-marco img {
+.delta-lienzo {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 44% 50%;   /* las llamadas están calculadas para este encuadre */
+  touch-action: pan-y;
 }
 
-.cotas {
+/* Sin JavaScript se ve la foto en lugar del dibujo */
+.hero-marco noscript img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .55));
+  object-fit: cover;
+  object-position: 44% 50%;
 }
 
-/* El SVG mide 100 × 125 unidades y siempre conserva la proporción 4:5,
-   así que el grosor se da en esas unidades (≈ 1.5 px en escritorio) */
-.cotas path {
-  fill: none;
-  stroke: var(--oro-luz);
-  stroke-width: .34;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* Las llamadas y el estado solo tienen sentido con el dibujo */
+html:not(.js) .delta .llamada,
+html:not(.js) .delta-estado {
+  display: none;
 }
 
-.punto {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: 9px;
-  height: 9px;
-  margin: -4.5px 0 0 -4.5px;
-  border-radius: 50%;
-  background: var(--blanco);
-  border: 2px solid var(--oro-luz);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
-}
-
+/* animaciones.js coloca cada llamada junto a su pieza del dibujo */
 .llamada {
   position: absolute;
   left: var(--x);
@@ -517,12 +526,81 @@ strong {
   background: rgba(255, 255, 255, .92);
   border-radius: var(--radio-chico);
   box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+  pointer-events: none;    /* el cursor sigue controlando el robot aunque pase por encima */
 }
 
 /* Llamada a la izquierda de su línea: se ancla por el borde derecho */
 .llamada--izq {
   left: auto;
   right: calc(100% - var(--x));
+}
+
+/* Estado de la celda: modo, posición de la pinza y qué se puede hacer */
+.delta-estado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  max-width: 64%;          /* deja libre la esquina de la llamada del robot */
+  padding: 8px 11px;
+  font-size: .75rem;
+  line-height: 1.35;
+  color: var(--texto-suave);
+  background: rgba(255, 255, 255, .9);
+  border-radius: var(--radio-chico);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+  pointer-events: none;
+}
+
+.delta-estado p {
+  margin: 0;
+}
+
+.delta-modo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--grafito);
+}
+
+/* Luz de estado: dorada en automático, grafito en manual */
+.delta-modo::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--oro);
+}
+
+.delta[data-modo="manual"] .delta-modo::before {
+  background: var(--grafito);
+}
+
+.delta-xyz {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delta[data-modo="auto"] .si-manual,
+.delta[data-modo="manual"] .si-auto {
+  display: none;
+}
+
+/* La pista de control solo aparece donde hay mouse */
+.delta-pista {
+  display: none;
+  margin-top: 4px !important;
+  color: var(--acero);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .delta-pista {
+    display: block;
+  }
+
+  .delta-lienzo {
+    cursor: crosshair;
+  }
 }
 
 .hero-foto figcaption {
@@ -562,6 +640,23 @@ strong {
   height: 7px;
   border-radius: 50%;
   background: var(--oro);
+}
+
+/* Parpadea como un LED unas veces cuando aparece, y luego se queda encendido */
+.js .hero-foto .estado::before,
+.js .revela.visible .estado::before {
+  animation: led 1.6s ease-out 1.4s 4;
+}
+
+@keyframes led {
+  0% {
+    box-shadow: 0 0 0 0 rgba(176, 141, 60, .55);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgba(176, 141, 60, 0);
+  }
 }
 
 @media (max-width: 900px) {
@@ -813,10 +908,11 @@ strong {
   object-fit: cover;
 }
 
-/* Robot delta: foto fija + video, dos paneles verticales del mismo tamaño */
+/* Dos paneles de la misma altura (videos, foto + animación). El ancho de cada
+   columna va en proporción a su panel para que las alturas coincidan */
 .proyecto-foto--doble {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: var(--columnas, 1fr 1fr);
   gap: 12px;
   aspect-ratio: auto;
   border-radius: 0;
@@ -824,11 +920,10 @@ strong {
   background: none;
 }
 
-.proyecto-foto--doble > picture,
-.video-marco {
+.proyecto-foto--doble > * {
   position: relative;
   display: block;
-  aspect-ratio: 464 / 832;          /* proporción del video */
+  aspect-ratio: var(--proporcion, 3 / 4);
   border-radius: var(--radio-foto);
   overflow: hidden;
   background: #e5e7e9;
@@ -842,8 +937,9 @@ strong {
   background: #1d2023;
 }
 
-/* Botón para pausar / reanudar (todo lo que se mueve solo debe poder pausarse) */
-.video-boton {
+/* Botón para pausar / reanudar videos y animaciones (todo lo que se mueve solo
+   debe poder pausarse) */
+.boton-pausa {
   position: absolute;
   right: 12px;
   bottom: 12px;
@@ -861,26 +957,26 @@ strong {
   transition: background-color .2s ease;
 }
 
-.video-boton:hover {
+.boton-pausa:hover {
   background: var(--blanco);
 }
 
-.video-boton[hidden] {
+.boton-pausa[hidden] {
   display: none;
 }
 
 /* Ícono: dos barras (pausar) o triángulo (reproducir) */
-.video-boton::before {
+.boton-pausa::before {
   content: "";
 }
 
-.video-boton[data-estado="reproduciendo"]::before {
+.boton-pausa[data-estado="reproduciendo"]::before {
   width: 12px;
   height: 14px;
   background: linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px, currentColor 8px 12px);
 }
 
-.video-boton[data-estado="pausado"]::before {
+.boton-pausa[data-estado="pausado"]::before {
   width: 0;
   height: 0;
   margin-left: 3px;
@@ -889,8 +985,8 @@ strong {
   border-bottom: 7px solid transparent;
 }
 
-.video-boton[data-estado="pausado"] .t-pausar,
-.video-boton[data-estado="reproduciendo"] .t-reproducir {
+.boton-pausa[data-estado="pausado"] .t-pausar,
+.boton-pausa[data-estado="reproduciendo"] .t-reproducir {
   display: none;
 }
 
@@ -903,6 +999,132 @@ strong {
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Animación del carrito: hoja blanca, la pista arriba y la gráfica de RPM abajo.
+   La leyenda va a la altura donde animaciones.js dibuja la gráfica (62 %) */
+.proyecto-foto--doble > .carrito {
+  background: var(--blanco);
+}
+
+html:not(.js) .carrito {
+  display: none;
+}
+
+.carrito-lienzo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.carrito-pista {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  margin: 0;
+  font-size: .75rem;
+  line-height: 1.35;
+  color: var(--acero);
+  pointer-events: none;
+}
+
+.carrito-leyenda {
+  position: absolute;
+  top: 62%;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .6875rem;
+  color: var(--texto-suave);
+  pointer-events: none;
+}
+
+.carrito-leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.carrito-leyenda li::before {
+  content: "";
+  width: 14px;
+  border-top: 2px solid var(--grafito);
+}
+
+.carrito-leyenda .carrito-leyenda-der::before {
+  border-top: 2px dashed var(--acero);
+}
+
+.carrito-leyenda .carrito-leyenda-ref::before {
+  border-top: 1.5px dashed var(--oro);
+}
+
+/* En teléfono, la foto y la animación del carrito van una debajo de la otra */
+@media (max-width: 560px) {
+  .proyecto-foto--doble:has(> .carrito) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .proyecto-foto--doble > .carrito {
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Al pasar el mouse por una foto o un video de proyecto se dibujan dos líneas
+   de cota (arriba y a la izquierda), con el mismo trazo de los títulos */
+@media (hover: hover) {
+  .medible::before,
+  .medible::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .6));
+    transition: transform .6s var(--suave);
+  }
+
+  .medible::before {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    height: 9px;
+    background:
+      linear-gradient(var(--oro-luz), var(--oro-luz)) left center / 1.5px 9px no-repeat,
+      linear-gradient(var(--oro-luz), var(--oro-luz)) right center / 1.5px 9px no-repeat,
+      linear-gradient(var(--oro-luz), var(--oro-luz)) center / 100% 1.5px no-repeat;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .medible::after {
+    top: 14px;
+    bottom: 14px;
+    left: 14px;
+    width: 9px;
+    background:
+      linear-gradient(var(--oro-luz), var(--oro-luz)) center top / 9px 1.5px no-repeat,
+      linear-gradient(var(--oro-luz), var(--oro-luz)) center bottom / 9px 1.5px no-repeat,
+      linear-gradient(var(--oro-luz), var(--oro-luz)) center / 1.5px 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition-delay: .08s;
+  }
+
+  .medible:hover::before {
+    transform: scaleX(1);
+  }
+
+  .medible:hover::after {
+    transform: scaleY(1);
+  }
 }
 
 .proyecto-cuerpo > p.estado {
@@ -1197,21 +1419,7 @@ strong {
   }
 }
 
-/* Llamadas de plano: la línea se dibuja, luego aparece el punto y la etiqueta */
-.js .cotas path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: trazar .7s var(--suave) forwards;
-  animation-delay: var(--d);
-}
-
-@keyframes trazar {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.js .punto,
+/* Las etiquetas de la celda aparecen cuando el dibujo ya terminó de trazarse */
 .js .llamada {
   animation: aparecer .45s var(--suave) both;
   animation-delay: var(--d);
@@ -1290,8 +1498,15 @@ strong {
     transform: none;
   }
 
-  .js .cotas path {
-    stroke-dashoffset: 0;
+  /* Los dibujos quedan quietos, así que no se puede controlar ni perturbar nada */
+  .delta-pista,
+  .carrito-pista {
+    display: none !important;
+  }
+
+  .carrito-lienzo,
+  .delta-lienzo {
+    cursor: default;
   }
 }
 
@@ -1301,10 +1516,10 @@ strong {
   .cabecera,
   .skip-link,
   .acciones,
-  .cotas,
-  .punto,
   .llamada,
-  .video-boton {
+  .delta-estado,
+  .carrito-pista,
+  .boton-pausa {
     display: none !important;
   }
 

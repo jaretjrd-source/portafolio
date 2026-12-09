@@ -1,4 +1,5 @@
-// Portafolio: idioma, menú, revelado al hacer scroll y video.
+// Portafolio: idioma, menú, revelado al hacer scroll y videos.
+// Los dibujos animados (robot delta y carrito) están en animaciones.js.
 
 const raiz = document.documentElement;
 
@@ -18,10 +19,12 @@ function aplicarIdioma(lang) {
   botonesIdioma.forEach((b) => {
     b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
   });
-  // Descripciones que viven en atributos (p. ej. la del video)
+  // Descripciones que viven en atributos (videos y dibujos)
   document.querySelectorAll("[data-label-en]").forEach((el) => {
     el.setAttribute("aria-label", lang === "de" ? el.dataset.labelDe : el.dataset.labelEn);
   });
+  // Los enlaces del menú cambian de ancho con el idioma
+  requestAnimationFrame(moverIndicador);
   try {
     localStorage.setItem("lang", lang);
   } catch (e) {
@@ -59,6 +62,30 @@ if (botonMenu) {
   });
 }
 
+// Una sola línea dorada que se desliza bajo el enlace de la sección visible.
+// En pantallas chicas el CSS la oculta (el menú es un panel).
+const menu = document.getElementById("menu");
+const indicador = document.createElement("span");
+indicador.className = "menu-indicador";
+indicador.setAttribute("aria-hidden", "true");
+menu.append(indicador);
+menu.classList.add("con-indicador");
+
+function moverIndicador() {
+  const activo = menu.querySelector("a.activo");
+  if (!activo) {
+    indicador.style.opacity = "0";
+    return;
+  }
+  const caja = menu.getBoundingClientRect();
+  const enlace = activo.getBoundingClientRect();
+  indicador.style.transform = `translateX(${enlace.left - caja.left}px) scaleX(${enlace.width})`;
+  indicador.style.opacity = "1";
+}
+
+window.addEventListener("resize", moverIndicador);
+document.fonts?.ready.then(moverIndicador);
+
 // Línea fina bajo el encabezado cuando ya bajaste
 function revisarScroll() {
   cabecera.classList.toggle("con-linea", window.scrollY > 8);
@@ -83,6 +110,7 @@ if ("IntersectionObserver" in window) {
         const enlace = enlaces.get(entrada.target.id);
         if (enlace) enlace.classList.toggle("activo", entrada.isIntersecting);
       });
+      moverIndicador();
     },
     { rootMargin: "-45% 0px -50% 0px" }
   );
@@ -109,26 +137,27 @@ if ("IntersectionObserver" in window) {
   revelables.forEach((el) => el.classList.add("visible"));
 }
 
-// Video del robot delta
-// Sin JavaScript el video trae controles normales. Con JavaScript: se quitan los
+// Videos del robot delta
+// Sin JavaScript cada video trae controles normales. Con JavaScript: se quitan los
 // controles, se reproduce solo cuando está en pantalla (y se pausa al salir, así
-// no gasta datos ni batería) y el botón redondo lo pausa o reanuda.
-// Con "reducir movimiento" no arranca solo: queda la imagen fija y el botón de play.
-const video = document.querySelector(".video-ciclo");
-const botonVideo = document.querySelector(".video-boton");
+// no gasta datos ni batería) y su botón redondo lo pausa o reanuda.
+// Con "reducir movimiento" no arrancan solos: queda la imagen fija y el botón de play.
+document.querySelectorAll(".video-marco").forEach((marco) => {
+  const video = marco.querySelector(".video-ciclo");
+  const boton = marco.querySelector(".boton-pausa");
+  if (!video || !boton) return;
 
-if (video && botonVideo) {
   let pausadoPorPersona = sinMovimiento;
   video.removeAttribute("controls");
-  botonVideo.hidden = false;
+  boton.hidden = false;
 
   const marcarEstado = () => {
-    botonVideo.dataset.estado = video.paused ? "pausado" : "reproduciendo";
+    boton.dataset.estado = video.paused ? "pausado" : "reproduciendo";
   };
   video.addEventListener("play", marcarEstado);
   video.addEventListener("pause", marcarEstado);
 
-  botonVideo.addEventListener("click", () => {
+  boton.addEventListener("click", () => {
     if (video.paused) {
       pausadoPorPersona = false;
       video.play().catch(() => {});
@@ -150,4 +179,4 @@ if (video && botonVideo) {
       { threshold: 0.3 }
     ).observe(video);
   }
-}
+});

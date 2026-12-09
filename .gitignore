@@ -23,6 +23,7 @@ privado/
 cv/
 contratos/
 
-# Video original del teléfono (con audio): NO se sube. En la página va
-# assets/video/delta-ciclo.mp4 (recortado, sin audio ni metadatos)
-assets/Video_Delta.mp4
+# Videos originales del teléfono: NO se suben. En la página van las versiones
+# recortadas y sin metadatos de assets/video/
+/assets/*.mp4
+/assets/*.mov

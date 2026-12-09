@@ -22,9 +22,9 @@
   <script>document.documentElement.classList.add('js');try{var l=localStorage.getItem('lang');if(l==='en'||l==='de')document.documentElement.lang=l;}catch(e){}</script>
 
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/delta-robot.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="js/animaciones.js" defer></script>
 </head>
 <body>
 
@@ -102,24 +102,36 @@
           </p>
         </div>
 
-        <!-- Foto del proyecto actual con llamadas de plano (se dibujan una vez al cargar) -->
+        <!-- Celda del robot delta dibujada en <canvas> (js/animaciones.js): ciclo
+             automático, y con el mouse encima el robot sigue al cursor. Sin JavaScript
+             se ve la foto. -->
         <figure class="hero-foto entra" style="--d: .2s">
-          <div class="hero-marco">
-            <picture>
-              <source srcset="assets/img/delta-robot.webp" type="image/webp">
-              <img src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" fetchpriority="high">
-            </picture>
-            <svg class="cotas" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
-              <path pathLength="1" style="--d: .9s"  d="M50 33 L58 14 H62" />
-              <path pathLength="1" style="--d: 1.1s" d="M40.8 106 L38 92 H36" />
-              <path pathLength="1" style="--d: 1.3s" d="M58.3 114 L66 104 H70" />
-            </svg>
-            <span class="punto" style="--x: 50%;   --y: 26.4%; --d: .85s" aria-hidden="true"></span>
-            <span class="punto" style="--x: 40.8%; --y: 84.8%; --d: 1.05s" aria-hidden="true"></span>
-            <span class="punto" style="--x: 58.3%; --y: 91.2%; --d: 1.25s" aria-hidden="true"></span>
-            <span class="llamada" style="--x: 62%; --y: 11.2%; --d: 1.35s"><span lang="en">igus drylin delta robot</span><span lang="de">igus-drylin-Deltaroboter</span></span>
-            <span class="llamada llamada--izq" style="--x: 36%; --y: 73.6%; --d: 1.55s"><span lang="en">Pneumatic soft gripper</span><span lang="de">Pneumatischer Soft-Greifer</span></span>
-            <span class="llamada" style="--x: 70%; --y: 83.2%; --d: 1.75s"><span lang="en">Conveyor belt</span><span lang="de">Förderband</span></span>
+          <div class="hero-marco delta" data-modo="auto">
+            <canvas class="delta-lienzo" role="img"
+                    aria-label="Animated drawing of the delta robot cell: a camera detects bottles on the moving conveyor belt, and the robot picks each one up and drops it into the bin."
+                    data-label-en="Animated drawing of the delta robot cell: a camera detects bottles on the moving conveyor belt, and the robot picks each one up and drops it into the bin."
+                    data-label-de="Animierte Zeichnung der Deltaroboter-Zelle: Eine Kamera erkennt Flaschen auf dem laufenden Förderband, und der Roboter greift jede Flasche und legt sie in den Behälter."></canvas>
+            <noscript>
+              <img src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680">
+            </noscript>
+            <span class="llamada" data-ancla="robot" style="--d: 1.3s"><span lang="en">igus drylin delta robot</span><span lang="de">igus-drylin-Deltaroboter</span></span>
+            <span class="llamada" data-ancla="camara" style="--d: 1.45s"><span lang="en">IDS camera</span><span lang="de">IDS-Kamera</span></span>
+            <span class="llamada" data-ancla="banda" style="--d: 1.6s"><span lang="en">Conveyor belt</span><span lang="de">Förderband</span></span>
+            <div class="delta-estado" aria-hidden="true">
+              <p class="delta-modo">
+                <span class="si-auto"><span lang="en">Automatic cycle</span><span lang="de">Automatikbetrieb</span></span>
+                <span class="si-manual"><span lang="en">Manual control</span><span lang="de">Handbetrieb</span></span>
+              </p>
+              <p class="delta-xyz">X 0 · Y 0 · Z −525 mm</p>
+              <p class="delta-pista">
+                <span class="si-auto"><span lang="en">Move your cursor over the cell to take control</span><span lang="de">Bewege den Cursor über die Zelle, um sie zu steuern</span></span>
+                <span class="si-manual"><span lang="en">Click to close or open the gripper</span><span lang="de">Klicke, um den Greifer zu schließen oder zu öffnen</span></span>
+              </p>
+            </div>
+            <button type="button" class="boton-pausa" data-estado="reproduciendo" hidden>
+              <span class="oculto t-pausar"><span lang="en">Pause animation</span><span lang="de">Animation anhalten</span></span>
+              <span class="oculto t-reproducir"><span lang="en">Play animation</span><span lang="de">Animation abspielen</span></span>
+            </button>
           </div>
           <figcaption>
             <a href="#proyecto-delta"><span lang="en">Commissioning an igus delta robot with a conveyor belt</span><span lang="de">Inbetriebnahme eines igus-Deltaroboters mit Förderband</span></a>
@@ -260,22 +272,31 @@
         </div>
 
         <article class="proyecto" id="proyecto-delta">
-          <!-- Foto fija + video del ciclo automático (sin audio). El video solo se
-               descarga y reproduce cuando está en pantalla; ver main.js -->
-          <figure class="proyecto-foto proyecto-foto--doble revela">
-            <picture>
-              <source srcset="assets/img/delta-robot.webp" type="image/webp">
-              <img loading="lazy" src="assets/img/delta-robot.jpg" alt="The igus delta robot in the Hochschule Zittau/Görlitz lab, holding a yogurt cup with its pneumatic soft gripper above the conveyor belt." width="960" height="680" style="object-position: 37% 50%">
-            </picture>
-            <div class="video-marco">
+          <!-- Dos videos del ciclo automático (sin audio): vista desde arriba y de
+               frente. Solo se descargan y reproducen cuando están en pantalla; ver main.js -->
+          <figure class="proyecto-foto proyecto-foto--doble revela" style="--columnas: 4fr 3fr">
+            <div class="video-marco medible" style="--proporcion: 540 / 720">
               <video class="video-ciclo" muted loop playsinline preload="none" controls
-                     poster="assets/video/delta-ciclo.jpg" width="464" height="832"
-                     aria-label="Video: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
-                     data-label-en="Video: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
-                     data-label-de="Video: Der Deltaroboter greift eine Flasche vom laufenden Förderband und legt sie in den Behälter.">
-                <source src="assets/video/delta-ciclo.mp4" type="video/mp4">
+                     poster="assets/video/delta-arriba.jpg" width="540" height="720"
+                     aria-label="Video, view from above: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
+                     data-label-en="Video, view from above: the delta robot picks a bottle from the moving conveyor belt and drops it into the bin."
+                     data-label-de="Video, Ansicht von oben: Der Deltaroboter greift eine Flasche vom laufenden Förderband und legt sie in den Behälter.">
+                <source src="assets/video/delta-arriba.mp4" type="video/mp4">
               </video>
-              <button type="button" class="video-boton" data-estado="pausado" hidden>
+              <button type="button" class="boton-pausa" data-estado="pausado" hidden>
+                <span class="oculto t-pausar"><span lang="en">Pause video</span><span lang="de">Video anhalten</span></span>
+                <span class="oculto t-reproducir"><span lang="en">Play video</span><span lang="de">Video abspielen</span></span>
+              </button>
+            </div>
+            <div class="video-marco medible" style="--proporcion: 540 / 960">
+              <video class="video-ciclo" muted loop playsinline preload="none" controls
+                     poster="assets/video/delta-frente.jpg" width="540" height="960"
+                     aria-label="Video, front view: the soft gripper lifts the bottle off the belt and releases it over the bin."
+                     data-label-en="Video, front view: the soft gripper lifts the bottle off the belt and releases it over the bin."
+                     data-label-de="Video, Vorderansicht: Der Soft-Greifer hebt die Flasche vom Band und lässt sie über dem Behälter los.">
+                <source src="assets/video/delta-frente.mp4" type="video/mp4">
+              </video>
+              <button type="button" class="boton-pausa" data-estado="pausado" hidden>
                 <span class="oculto t-pausar"><span lang="en">Pause video</span><span lang="de">Video anhalten</span></span>
                 <span class="oculto t-reproducir"><span lang="en">Play video</span><span lang="de">Video abspielen</span></span>
               </button>
@@ -330,7 +351,7 @@
         </article>
 
         <article class="proyecto">
-          <figure class="proyecto-foto revela">
+          <figure class="proyecto-foto medible revela">
             <picture>
               <source srcset="assets/img/celda-robotica.webp" type="image/webp">
               <img loading="lazy" src="assets/img/celda-robotica.jpg" alt="RobotStudio simulation of a robotic cell with ABB robots, conveyors and safety fencing." width="1280" height="958">
@@ -372,7 +393,7 @@
         </article>
 
         <article class="proyecto">
-          <figure class="proyecto-foto revela">
+          <figure class="proyecto-foto medible revela">
             <picture>
               <source srcset="assets/img/gemelo-digital.webp" type="image/webp">
               <img loading="lazy" src="assets/img/gemelo-digital.jpg" alt="Process Simulate model of a production line with conveyors, boxes and a workstation." width="1280" height="718" style="object-position: 40% 50%">
@@ -415,11 +436,28 @@
         </article>
 
         <article class="proyecto">
-          <figure class="proyecto-foto revela">
-            <picture>
+          <!-- Foto + animación del control de velocidad (js/animaciones.js) -->
+          <figure class="proyecto-foto proyecto-foto--doble revela">
+            <picture class="medible" style="--proporcion: 3 / 4">
               <source srcset="assets/img/carrito-control.webp" type="image/webp">
               <img loading="lazy" src="assets/img/carrito-control.jpg" alt="The two-motor vehicle: an Arduino Uno, an H-bridge motor driver and the wiring mounted on a four-wheel chassis." width="1040" height="740" style="object-position: 50% 70%">
             </picture>
+            <div class="carrito" style="--proporcion: 3 / 4">
+              <canvas class="carrito-lienzo" role="img"
+                      aria-label="Animated top view of the vehicle driving to its target point, with a live plot of the speed of both motors. When a wheel crosses a patch of sand it slows down, and its controller brings the speed back to the setpoint."
+                      data-label-en="Animated top view of the vehicle driving to its target point, with a live plot of the speed of both motors. When a wheel crosses a patch of sand it slows down, and its controller brings the speed back to the setpoint."
+                      data-label-de="Animierte Draufsicht des Fahrzeugs auf dem Weg zum Zielpunkt, mit einem Live-Diagramm der Drehzahl beider Motoren. Fährt ein Rad durch Sand, wird es langsamer, und sein Regler bringt die Drehzahl wieder auf den Sollwert."></canvas>
+              <p class="carrito-pista" aria-hidden="true"><span lang="en">Click or tap to disturb a wheel</span><span lang="de">Klicke oder tippe, um ein Rad zu stören</span></p>
+              <ul class="carrito-leyenda" aria-hidden="true">
+                <li class="carrito-leyenda-izq"><span lang="en">Left motor</span><span lang="de">Linker Motor</span></li>
+                <li class="carrito-leyenda-der"><span lang="en">Right motor</span><span lang="de">Rechter Motor</span></li>
+                <li class="carrito-leyenda-ref"><span lang="en">Setpoint</span><span lang="de">Sollwert</span></li>
+              </ul>
+              <button type="button" class="boton-pausa" data-estado="reproduciendo" hidden>
+                <span class="oculto t-pausar"><span lang="en">Pause animation</span><span lang="de">Animation anhalten</span></span>
+                <span class="oculto t-reproducir"><span lang="en">Play animation</span><span lang="de">Animation abspielen</span></span>
+              </button>
+            </div>
           </figure>
           <div class="proyecto-cuerpo revela">
             <h3><span lang="en">Digital speed control of a two-motor autonomous vehicle</span><span lang="de">Digitale Drehzahlregelung eines autonomen Fahrzeugs mit zwei Motoren</span></h3>
