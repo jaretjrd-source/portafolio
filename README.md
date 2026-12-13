@@ -72,8 +72,9 @@ Objetivo: tener una página publicada que muestre quién soy, mis proyectos (inc
   porque no están todos.
 - **Datos personales:** contratos, constancias e identificaciones NO se suben al repo
   (bloqueados en `.gitignore`). Contacto público: solo correo, LinkedIn y GitHub.
-- **CV público:** `assets/CV_Jaret_Rubio.pdf` (versión en inglés, solo correo y LinkedIn;
-  sin teléfono ni dirección). Es la única excepción a `*.pdf` en `.gitignore`. Botón
+- **CV público:** `assets/CV_Jaret_Rubio.pdf` (versión en inglés con ciudad, correo,
+  LinkedIn y portafolio; **sin teléfono ni calle**: la versión con la dirección completa se
+  manda solo por correo). Es la única excepción a `*.pdf` en `.gitignore`. Botón
   "Download CV" en el inicio y enlace en Contacto. Para actualizarlo, reemplazar ese archivo.
 - **Logo del Tec de Monterrey:** se usa el logotipo en la sección de Educación
   solo para identificar dónde estudio (uso nominativo, como en un CV). Si el Tec
